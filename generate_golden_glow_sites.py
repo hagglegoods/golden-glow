@@ -2029,6 +2029,40 @@ def build_product_html(product: dict) -> str:
     .order-receipt p {{ margin: 0 0 8px; font-size: 0.84rem; line-height: 1.4; }}
     .order-receipt-list {{ margin: 0 0 10px; padding-left: 18px; font-size: 0.82rem; line-height: 1.45; }}
     .order-receipt-total {{ font-weight: 800; font-size: 0.92rem; margin-bottom: 10px; }}
+  
+/* ggbo-card-scroll-fix: smooth mobile + desktop scrolling for expanded PayPal card form */
+.drawer {{
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}}
+.drawer-header {{
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}}
+.drawer-body {{
+  flex: 0 0 auto;
+  overflow: visible;
+}}
+.drawer-footer {{
+  flex: 1 0 auto;
+  overflow: visible;
+  max-height: none;
+  padding-bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 18px));
+}}
+.sdk-buttons-wrap,
+#paypal-sdk-buttons {{
+  overflow: visible;
+  max-height: none;
+}}
   </style>
   <script src="https://www.paypal.com/sdk/js?client-id=BAAkq7SF00-EEqRUNLQW3webhSs4YQPckgQ64GAzkGDPMAb5ZEV-K9kNhcjk0lBr8oNpRFUZCy2ANm_oF4&currency=USD&intent=capture&components=buttons"></script>
 </head>

@@ -1,0 +1,603 @@
+/* golden glow body oils — shared storefront JS (assets/store.js) */
+/* Expects window.GGBO_PRODUCT and window.GGBO_SIZES defined inline before loading. */
+    // =========================================================================
+    // EDITABLE STORE & PAYPAL HOSTED CART CONFIG (PayPal Hosted Cart Only)
+    // =========================================================================
+    const PAYPAL_CART_MODE = "variants"; // "hosted-cart" | "variants" | "per-size"
+    const PAYPAL_MERCHANT_ID = "DYJ2XM3K6SJ9E";
+    const PAYPAL_VIEW_CART_URL = "#cartDrawer";
+    const PAYPAL_VARIANTS_LINK = "#cartDrawer";
+    const FORMELLE_BASE_URL = "https://formelle.appyss.store/";
+    const FORMELLE_FORM_ID = "7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
+    const GENERIC_FORMELLE_URL = "https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
+    const FORMELLE_FORM_URL = GENERIC_FORMELLE_URL;
+    const YOUTUBE_URL = "https://www.youtube.com/@hagglegoods";
+
+    const PRODUCT = window.GGBO_PRODUCT;
+    const FORMELLE_INQUIRY_URL = (() => {
+      const u = new URL(FORMELLE_BASE_URL);
+      u.searchParams.set("form", FORMELLE_FORM_ID);
+      u.searchParams.set("item", PRODUCT.name);
+      u.searchParams.set("category", PRODUCT.category);
+      u.searchParams.set("ref", PRODUCT.canonicalUrl);
+      u.searchParams.set("lock", "1");
+      return u.href;
+    })();
+    const _supportBtnInit = document.getElementById("supportFormBtn");
+    if (_supportBtnInit) _supportBtnInit.href = FORMELLE_INQUIRY_URL;
+    const SIZES = window.GGBO_SIZES;
+
+        const CART_KEY = "ggbo_shared_cart_v1";
+    let selectedSizeIndex = 0; // Default: 10 ml. roll-on Bottle ($4.99)
+    let quantity = 1;
+    let cart = [];
+
+    const fmt = (n) => "$" + Number(n).toFixed(2);
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // Wire PayPal View Cart links
+        // ggbo-sdk-buy-now-wired: route all Buy Now / Pay with PayPal buttons to live SDK cart drawer
+    ["buyNowBtn", "stickyBuyBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.href = "#cartDrawer";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        addToCart(selectedSizeIndex, quantity);
+        openDrawer("cartDrawer");
+      });
+    });
+    ["viewPayPalCartBtn", "menuPayPalCartLink"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.href = "#cartDrawer";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openDrawer("cartDrawer");
+      });
+    });
+
+    // Render Size Buttons
+    const sizeGrid = document.getElementById("sizeGrid");
+    function renderSizes() {
+      sizeGrid.innerHTML = SIZES.map((s, idx) => `
+        <button type="button" class="size-btn ${idx === selectedSizeIndex ? "active" : ""}" data-idx="${idx}">
+          <span class="sz-name">${s.label}</span>
+          <span class="sz-price">${fmt(s.price)} · In stock</span>
+        </button>
+      `).join("");
+      sizeGrid.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSizeIndex = Number(btn.dataset.idx);
+          renderSizes();
+          updatePricingUI();
+        });
+      });
+    }
+
+    function activeCheckoutLink(size) {
+      if (PAYPAL_CART_MODE === "variants") return PAYPAL_VARIANTS_LINK;
+      return size.paypalLink || PAYPAL_VARIANTS_LINK;
+    }
+
+    function updatePricingUI() {
+      const size = SIZES[selectedSizeIndex];
+      const subtotal = size.price * quantity;
+      document.getElementById("mainPrice").textContent = fmt(size.price);
+      document.getElementById("activeSizeBadge").textContent = `${size.label} · In stock`;
+      document.getElementById("qtyCount").textContent = String(quantity);
+      document.getElementById("subtotalReadout").innerHTML = `${quantity} × ${fmt(size.price)} = <strong>${fmt(subtotal)}</strong>`;
+      document.getElementById("addToCartBtn").textContent = `Add to Cart — ${fmt(subtotal)}`;
+      const buyBtn = document.getElementById("buyNowBtn");
+      buyBtn.textContent = `Buy Now with PayPal — ${fmt(subtotal)}`;
+      buyBtn.href = "#cartDrawer";
+
+      document.getElementById("stickySizeLabel").textContent = `${size.label} · Qty ${quantity}`;
+      document.getElementById("stickyPrice").textContent = fmt(subtotal);
+      document.getElementById("stickyBuyBtn").href = "#cartDrawer";
+    }
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (quantity > 1) { quantity -= 1; updatePricingUI(); }
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      quantity += 1;
+      updatePricingUI();
+    });
+    // Shared Cross-Product Cart State (PayPal JS SDK Checkout)
+    let ggboSdkRendered = false;
+    let ggboLastCartEmpty = true;
+
+    function ggboToCents(price) {
+      return Math.max(0, Math.round(Number(price || 0) * 100));
+    }
+    function ggboCentsToVal(cents) {
+      return (Math.max(0, Math.round(Number(cents || 0))) / 100).toFixed(2);
+    }
+    function ggboTrunc(str, maxLen) {
+      return String(str || "").trim().slice(0, maxLen);
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem("ggbo_shared_cart_v1");
+        const parsed = JSON.parse(raw || "[]");
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((item) =>
+          item &&
+          typeof item.slug === "string" &&
+          typeof item.sizeLabel === "string" &&
+          Number(item.price) >= 0 &&
+          Number(item.qty) > 0
+        ).map((item) => ({
+          slug: item.slug,
+          title: String(item.title || item.slug),
+          category: String(item.category || ""),
+          sizeId: String(item.sizeId || item.sizeLabel),
+          sizeLabel: String(item.sizeLabel),
+          shortLabel: String(item.shortLabel || item.sizeLabel),
+          price: Number(item.price),
+          qty: Math.max(1, Math.floor(Number(item.qty) || 1)),
+          url: String(item.url || "#"),
+          img: String(item.img || "")
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try { localStorage.setItem("ggbo_shared_cart_v1", JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function escHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function ggboSetSdkStatus(msg, tone) {
+      const el = document.getElementById("cartSdkStatus");
+      if (!el) return;
+      if (!msg) {
+        el.textContent = "";
+        el.className = "sdk-status";
+        return;
+      }
+      el.textContent = msg;
+      el.className = "sdk-status show" + (tone ? " " + tone : "");
+    }
+
+    function ggboHideReceipt() {
+      const rec = document.getElementById("cartOrderReceipt");
+      if (rec) {
+        rec.classList.remove("show");
+        rec.innerHTML = "";
+      }
+    }
+
+    function ggboShowReceipt(orderId, buyerFirst, totalCents, purchasedItems) {
+      const rec = document.getElementById("cartOrderReceipt");
+      if (!rec) return;
+      const greeting = buyerFirst ? `Thank you, ${escHtml(buyerFirst)}!` : "Thank you for your order!";
+      const itemsHtml = purchasedItems.map((it) => {
+        const lineCents = ggboToCents(it.price) * it.qty;
+        return `<li>${escHtml(it.title)} — ${escHtml(it.sizeLabel)} × ${it.qty} ($${ggboCentsToVal(lineCents)})</li>`;
+      }).join("");
+      rec.innerHTML = `
+        <h4>Order Confirmed</h4>
+        <p>${greeting} Your payment has been captured.</p>
+        <p><strong>Order ID:</strong> ${escHtml(orderId || "Confirmed")}</p>
+        <ul class="order-receipt-list">${itemsHtml}</ul>
+        <div class="order-receipt-total">Total Paid: $${ggboCentsToVal(totalCents)} USD</div>
+        <button type="button" class="btn-outline" id="ggboKeepShoppingBtn" style="width:100%;">Keep Shopping</button>
+      `;
+      rec.classList.add("show");
+      const keepBtn = document.getElementById("ggboKeepShoppingBtn");
+      if (keepBtn) keepBtn.addEventListener("click", closeDrawers);
+    }
+
+    function ggboBuildPayPalOrder(cartItems) {
+      let itemTotalCents = 0;
+      let totalQty = 0;
+      const ppItems = cartItems.map((item) => {
+        const qty = Math.max(1, Math.floor(Number(item.qty) || 1));
+        const unitCents = ggboToCents(item.price);
+        itemTotalCents += unitCents * qty;
+        totalQty += qty;
+        return {
+          name: ggboTrunc(`${item.title} — ${item.sizeLabel}`, 127),
+          quantity: String(qty),
+          unit_amount: { currency_code: "USD", value: ggboCentsToVal(unitCents) },
+          category: "PHYSICAL_GOODS"
+        };
+      });
+      const totalValue = ggboCentsToVal(itemTotalCents);
+      return {
+        description: ggboTrunc(`golden glow body oils order (${totalQty} ${totalQty === 1 ? "item" : "items"})`, 127),
+        amount: {
+          currency_code: "USD",
+          value: totalValue,
+          breakdown: {
+            item_total: { currency_code: "USD", value: totalValue }
+          }
+        },
+        items: ppItems
+      };
+    }
+
+    function ggboRenderPayPalButtons(forceRender) {
+      const wrap = document.getElementById("paypal-sdk-buttons");
+      if (!wrap) return;
+      const isEmpty = !cart.length;
+      if (isEmpty) {
+        wrap.hidden = true;
+        wrap.innerHTML = "";
+        ggboSdkRendered = false;
+        ggboLastCartEmpty = true;
+        return;
+      }
+      wrap.hidden = false;
+      const transitionedFromEmpty = ggboLastCartEmpty && !isEmpty;
+      ggboLastCartEmpty = false;
+
+      if (!window.paypal || typeof window.paypal.Buttons !== "function") {
+        ggboSetSdkStatus("PayPal checkout buttons could not load (an ad blocker or network filter may be blocking paypal.com). Please refresh or disable blockers for checkout.", "error");
+        return;
+      }
+      if (ggboSdkRendered && !forceRender && !transitionedFromEmpty) return;
+
+      wrap.innerHTML = "";
+      ggboSdkRendered = true;
+      window.paypal.Buttons({
+        style: { layout: "vertical", shape: "pill", label: "paypal" },
+        createOrder: (_data, actions) => {
+          ggboSetSdkStatus("", "");
+          const liveItems = loadCart();
+          if (!liveItems.length) {
+            ggboSetSdkStatus("Your cart is empty. Add a fragrance first.", "info");
+            return Promise.reject(new Error("Empty cart"));
+          }
+          const purchaseUnit = ggboBuildPayPalOrder(liveItems);
+          return actions.order.create({
+            application_context: {
+              shipping_preference: "GET_FROM_FILE",
+              brand_name: "golden glow body oils"
+            },
+            purchase_units: [purchaseUnit]
+          });
+        },
+        onApprove: (_data, actions) => {
+          ggboSetSdkStatus("Completing your order...", "info");
+          const snapshotItems = loadCart();
+          const snapshotCents = snapshotItems.reduce((sum, it) => sum + ggboToCents(it.price) * it.qty, 0);
+          return actions.order.capture().then((details) => {
+            const orderId = (details && details.id) || "";
+            const buyerFirst = (details && details.payer && details.payer.name && details.payer.name.given_name) || "";
+            cart = [];
+            saveCart();
+            ggboSetSdkStatus("", "");
+            renderCart();
+            ggboShowReceipt(orderId, buyerFirst, snapshotCents, snapshotItems);
+          });
+        },
+        onCancel: () => {
+          ggboSetSdkStatus("Payment canceled — your cart is still saved.", "info");
+        },
+        onError: () => {
+          ggboSetSdkStatus("Could not complete PayPal checkout. Your cart is still saved — please try again.", "error");
+        }
+      }).render("#paypal-sdk-buttons").catch(() => {
+        ggboSdkRendered = false;
+        ggboSetSdkStatus("PayPal checkout buttons failed to initialize. Please refresh and try again.", "error");
+      });
+    }
+
+    function addToCart(sizeIdx, qty) {
+      ggboHideReceipt();
+      ggboSetSdkStatus("", "");
+      const size = SIZES[sizeIdx];
+      cart = loadCart();
+      const existing = cart.find((item) => item.slug === PRODUCT.slug && item.sizeId === size.id);
+      if (existing) {
+        existing.qty += qty;
+        existing.price = Number(size.price);
+        existing.url = window.location.pathname || window.location.href;
+        existing.img = PRODUCT.imageUrl || existing.img || "";
+      } else {
+        cart.push({
+          slug: PRODUCT.slug,
+          title: PRODUCT.name,
+          category: PRODUCT.category,
+          sizeId: size.id,
+          sizeLabel: size.label,
+          shortLabel: size.shortLabel || size.label,
+          price: Number(size.price),
+          qty: Math.max(1, Math.floor(Number(qty) || 1)),
+          url: window.location.pathname || window.location.href,
+          img: PRODUCT.imageUrl || ""
+        });
+      }
+      saveCart();
+      renderCart();
+      showToast(`Added ${qty} × ${size.shortLabel} to cart`);
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((acc, i) => acc + i.qty, 0);
+      const badgeEl = document.getElementById("cartBadge");
+      if (badgeEl) badgeEl.textContent = String(totalCount);
+
+      const countEl = document.getElementById("cartItemCount");
+      if (countEl) {
+        countEl.textContent = totalCount > 0
+          ? `${totalCount} ${totalCount === 1 ? "item" : "items"} · Subtotal`
+          : "Subtotal";
+      }
+
+      const container = document.getElementById("cartItemsContainer");
+      let totalCents = 0;
+      if (!cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">Your cart is empty. Pick a scent &amp; size to get started.</p>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => {
+          const unitCents = ggboToCents(item.price);
+          const lineCents = unitCents * item.qty;
+          totalCents += lineCents;
+          const imgHtml = item.img
+            ? `<img class="cart-thumb" src="${escHtml(item.img)}" alt="${escHtml(item.title)}" />`
+            : `<div class="cart-thumb" style="display:flex;align-items:center;justify-content:center;background:#F5EFE2;color:#8A5A00;font-weight:700;">GG</div>`;
+          const hrefAttr = escHtml(item.url || "#");
+          return `
+            <div class="cart-item" data-idx="${idx}">
+              ${imgHtml}
+              <div>
+                <a class="cart-item-link" href="${hrefAttr}">${escHtml(item.title)}</a>
+                <div class="cart-item-size">${escHtml(item.sizeLabel)} · $${ggboCentsToVal(unitCents)} ($${ggboCentsToVal(lineCents)})</div>
+                <div class="cart-item-controls">
+                  <div class="mini-stepper">
+                    <button type="button" data-action="dec" data-idx="${idx}" aria-label="Decrease quantity">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" data-action="inc" data-idx="${idx}" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="remove-btn" data-action="rm" data-idx="${idx}">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("button[data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.idx);
+            const action = btn.dataset.action;
+            const entry = cart[idx];
+            if (!entry) return;
+            if (action === "inc") entry.qty += 1;
+            else if (action === "dec") entry.qty = Math.max(1, entry.qty - 1);
+            else if (action === "rm") cart.splice(idx, 1);
+            saveCart();
+            renderCart();
+          });
+        });
+      }
+
+      document.getElementById("cartSubtotal").textContent = "$" + ggboCentsToVal(totalCents);
+      const drawerEl = document.getElementById("cartDrawer");
+      if (drawerEl && drawerEl.classList.contains("open")) {
+        ggboRenderPayPalButtons(false);
+      } else if (!cart.length) {
+        ggboRenderPayPalButtons(false);
+      }
+    }
+
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      addToCart(selectedSizeIndex, quantity);
+      openDrawer("cartDrawer");
+    });
+    document.getElementById("stickyAddBtn").addEventListener("click", () => {
+      addToCart(selectedSizeIndex, quantity);
+      openDrawer("cartDrawer");
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key === "ggbo_shared_cart_v1") {
+        cart = loadCart();
+        renderCart();
+      }
+    });
+    cart = loadCart();
+
+    // Drawers
+    const overlay = document.getElementById("overlay");
+    function closeDrawers() {
+      overlay.classList.remove("open");
+      document.querySelectorAll(".drawer").forEach((d) => d.classList.remove("open"));
+    }
+    function openDrawer(id) {
+      closeDrawers();
+      overlay.classList.add("open");
+      document.getElementById(id).classList.add("open");
+      if (id === "cartDrawer") ggboRenderPayPalButtons(false);
+    }
+    document.getElementById("openCartBtn").addEventListener("click", () => openDrawer("cartDrawer"));
+    document.getElementById("openMenuBtn").addEventListener("click", () => openDrawer("menuDrawer"));
+    overlay.addEventListener("click", closeDrawers);
+    document.querySelectorAll("[data-close-drawers]").forEach((b) => b.addEventListener("click", closeDrawers));
+
+    // AI Feature 1: Scent Concierge
+    const replyEl = document.getElementById("conciergeReply");
+    function answerConcierge(rawQ) {
+      const q = (rawQ || "").toLowerCase();
+      if (q.includes("long") || q.includes("last")) {
+        replyEl.innerHTML = `Because <strong>${PRODUCT.name}</strong> is a concentrated alcohol-free body oil, it typically stays close and rich on pulse points for <strong>8–12+ hours</strong>—often longer on moisturized skin.`;
+      } else if (q.includes("date") || q.includes("daily") || q.includes("occasion") || q.includes("wear")) {
+        replyEl.innerHTML = `Best suited for: <strong>${PRODUCT.occasion}</strong>. Apply lightly for daytime closeness or double up on wrists and collarbones for evening presence.`;
+      } else if (q.includes("note") || q.includes("smell") || q.includes("sweet") || q.includes("boozy")) {
+        replyEl.innerHTML = `It opens with <strong>${PRODUCT.top.join(", ")}</strong>, blooms into <strong>${PRODUCT.heart.join(", ")}</strong>, and finishes on <strong>${PRODUCT.base.join(", ")}</strong>.`;
+      } else if (q.includes("layer") || q.includes("pair")) {
+        const pick = PRODUCT.layering[0];
+        replyEl.innerHTML = `Try pairing with <strong>${pick.name}</strong> (${pick.tag}): ${pick.desc} Apply the richer oil first, then mist or dab the brighter note on top.`;
+      } else if (q.includes("size") || q.includes("bottle") || q.includes("spray")) {
+        replyEl.innerHTML = `Start with <strong>10 ml. roll-on Bottle ($4.99)</strong> for pockets/purses, <strong>15 ml. bottle ($7.99)</strong> as our classic signature size, <strong>1 oz. bottle ($12.00)</strong> for vanity value, or <strong>1 oz. spray bottle ($12.99)</strong> for quick misting.`;
+      } else {
+        replyEl.innerHTML = `<strong>${PRODUCT.name}</strong> (${PRODUCT.category}) sits in the <strong>${PRODUCT.family}</strong> family. ${PRODUCT.vibe} Try tapping a quick prompt above for longevity, wear timing, or layering tips!`;
+      }
+    }
+    document.querySelectorAll(".prompt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => answerConcierge(chip.dataset.q));
+    });
+    document.getElementById("conciergeAskBtn").addEventListener("click", () => {
+      answerConcierge(document.getElementById("conciergeInput").value);
+    });
+    document.getElementById("conciergeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") answerConcierge(e.target.value);
+    });
+
+    // AI Feature 2: Smart Size Recommender
+    let quizFreq = "try";
+    let quizCarry = "pocket";
+    let recommendedIdx = 0;
+    function updateQuiz() {
+      if (quizCarry === "mist") recommendedIdx = 3;
+      else if (quizFreq === "daily" && quizCarry === "vanity") recommendedIdx = 2;
+      else if (quizFreq === "try" && quizCarry === "pocket") recommendedIdx = 0;
+      else recommendedIdx = 1;
+      const sz = SIZES[recommendedIdx];
+      document.getElementById("quizResult").innerHTML = `Best match: <strong>${sz.label} — ${fmt(sz.price)}</strong>. Tailored for ${quizFreq === "daily" ? "everyday wearing" : "easy discovery"} and ${quizCarry} use.`;
+    }
+    document.querySelectorAll("#quizFreq .quiz-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#quizFreq .quiz-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        quizFreq = b.dataset.freq;
+        updateQuiz();
+      });
+    });
+    document.querySelectorAll("#quizCarry .quiz-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#quizCarry .quiz-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        quizCarry = b.dataset.carry;
+        updateQuiz();
+      });
+    });
+    document.getElementById("applyRecommendedSizeBtn").addEventListener("click", () => {
+      selectedSizeIndex = recommendedIdx;
+      renderSizes();
+      updatePricingUI();
+      showToast(`Selected ${SIZES[recommendedIdx].shortLabel}`);
+    });
+
+    // AI Feature 3: Drydown Timeline Slider
+    const slider = document.getElementById("drydownSlider");
+    const intensityList = document.getElementById("intensityList");
+    const drydownMood = document.getElementById("drydownMood");
+    function renderDrydown(val) {
+      const t = val / 100;
+      if (t < 0.25) drydownMood.textContent = "Opening projection: crisp top notes lead right off the skin.";
+      else if (t < 0.6) drydownMood.textContent = "Mid-wear heart: signature character blooms with balanced sillage.";
+      else drydownMood.textContent = "Deep drydown: rich base notes hug close for a lasting skin glow.";
+
+      intensityList.innerHTML = PRODUCT.allNotes.slice(0, 7).map((n) => {
+        let pct = 50;
+        if (n.layer === "top") pct = Math.max(12, Math.round(98 - t * 86));
+        else if (n.layer === "heart") pct = Math.round(28 + Math.sin(t * Math.PI) * 70);
+        else pct = Math.min(98, Math.round(22 + t * 76));
+        return `
+          <div class="intensity-row">
+            <span class="note-name">${n.name}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span style="text-align:right;color:var(--muted);font-weight:600;">${pct}%</span>
+          </div>
+        `;
+      }).join("");
+    }
+    slider.addEventListener("input", () => renderDrydown(Number(slider.value)));
+
+    // AI Feature 4: Layering Cards
+    document.querySelectorAll(".layer-card").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll(".layer-card").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+      });
+    });
+
+    // Scroll-Linked Parallax & Staggered Reveals (honoring prefers-reduced-motion)
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const stageObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll(".stage-card").forEach((s) => s.classList.remove("active"));
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.55 });
+    document.querySelectorAll(".stage-card").forEach((el) => stageObs.observe(el));
+
+    if (!prefersReduced) {
+      const bottleFrame = document.getElementById("bottleFrame");
+      const auraRing = document.getElementById("auraRing");
+      const chips = Array.from(document.querySelectorAll(".note-chip"));
+      const progressBar = document.getElementById("scrollProgress");
+      let ticking = false;
+      function onScroll() {
+        const y = window.scrollY || 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+        const heroShift = Math.min(y, 520);
+        const scale = Math.max(0.92, 1 - heroShift * 0.00014);
+        const rot = heroShift * 0.006;
+        bottleFrame.style.transform = `translate3d(0, ${heroShift * 0.08}px, 0) scale(${scale}) rotate(${rot}deg)`;
+        auraRing.style.transform = `translate3d(0, ${heroShift * 0.11}px, 0) scale(${1 + heroShift * 0.00025})`;
+        chips.forEach((ch) => {
+          const speed = Number(ch.dataset.speed || 0.02);
+          const dy = Math.max(-4, Math.min(4, heroShift * speed));
+          ch.style.transform = `translate3d(0, ${dy}px, 0)`;
+        });
+        ticking = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      }, { passive: true });
+    }
+
+    // Wire Fragrance-Labeled Formelle Inquiry Buttons
+    const copyScentBtn = document.getElementById("copyScentNameBtn");
+    if (copyScentBtn) {
+      copyScentBtn.addEventListener("click", () => {
+        const label = `${PRODUCT.name} (${PRODUCT.category})`;
+        if (navigator.clipboard) navigator.clipboard.writeText(label).then(() => showToast(`Copied "${label}"`));
+        else showToast(`Ready to paste: ${label}`);
+      });
+    }
+    const supportFormBtn = document.getElementById("supportFormBtn");
+    if (supportFormBtn) supportFormBtn.href = FORMELLE_INQUIRY_URL;
+
+    // Initial render
+    renderSizes();
+    updatePricingUI();
+    renderCart();
+    updateQuiz();
+    renderDrydown(Number(slider.value));
+  
