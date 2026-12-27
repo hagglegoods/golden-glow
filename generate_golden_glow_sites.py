@@ -1781,7 +1781,7 @@ def build_product_html(product: dict) -> str:
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink);
-      text-transform: lowercase;
+      text-transform: none;
     }}
 
     /* Sticky mobile checkout bar */
@@ -2401,8 +2401,6 @@ def build_product_html(product: dict) -> str:
     }});
     // Shared Cross-Product Cart State
     const SHARED_CART_KEY = "ggbo_shared_cart_v1";
-    const FORMELLE_BASE_URL = "https://formelle.appyss.store/";
-    const FORMELLE_FORM_ID = "7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
 
     function loadCart() {{
       try {{

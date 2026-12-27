@@ -926,7 +926,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink);
-      text-transform: lowercase;
+      text-transform: none;
     }
 
     /* Sticky mobile checkout bar */
@@ -1154,7 +1154,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand-mark" aria-label="golden glow body oils">
-        <img src="../../assets/golden-glow-logo.png" alt="golden glow body oils logo" class="header-logo-img" />
+        <img src="../../../assets/golden-glow-logo.png" alt="golden glow body oils logo" class="header-logo-img" />
       </a>
       <div class="header-actions">
         <button type="button" class="icon-circle-btn" id="openCartBtn" aria-label="Open shopping cart">
@@ -1406,7 +1406,7 @@
     <p class="disclaimer">
       <strong>Disclaimer:</strong> golden glow body oils offers inspired-by fragrance body oils and is not affiliated with, endorsed by, or connected to any trademarked designer brand or manufacturer. Product names are used solely for scent profile identification. For external use only.
     </p>
-    <img src="../../assets/golden-glow-logo.png" alt="golden glow body oils logo" class="footer-logo-img" />
+    <img src="../../../assets/golden-glow-logo.png" alt="golden glow body oils logo" class="footer-logo-img" />
     <p class="powered-by">© Powered by golden glow body oils.</p>
   </footer>
 
@@ -1576,8 +1576,6 @@
     });
     // Shared Cross-Product Cart State
     const SHARED_CART_KEY = "ggbo_shared_cart_v1";
-    const FORMELLE_BASE_URL = "https://formelle.appyss.store/";
-    const FORMELLE_FORM_ID = "7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
 
     function loadCart() {
       try {
