@@ -1146,7 +1146,40 @@
     .header-logo-img { height: 42px !important; width: auto !important; }
     @media (min-width: 768px) { .header-logo-img { height: 50px !important; } }
     .footer-logo-img { height: 88px !important; width: auto !important; }
+  
+    /* PayPal JS SDK Cart Checkout */
+    .sdk-status {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      background: #FFF7E6;
+      border: 1px solid #E5C98A;
+      color: #6B4E16;
+    }
+    .sdk-status.show { display: block; }
+    .sdk-status.error { background: #FDF2F2; border-color: #E8B4B4; color: #7A2323; }
+    .sdk-status.info { background: #FBF6EC; border-color: #E5DCCB; color: #4A3B22; }
+    .sdk-buttons-wrap { min-height: 45px; margin-top: 4px; }
+    .sdk-buttons-wrap[hidden] { display: none; }
+    .order-receipt {
+      display: none;
+      padding: 16px;
+      border-radius: 14px;
+      background: #F4FBF5;
+      border: 1.5px solid #9ACFA1;
+      color: #1B4D23;
+      margin: 4px 0 8px;
+    }
+    .order-receipt.show { display: block; }
+    .order-receipt h4 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; color: #16401D; }
+    .order-receipt p { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.4; }
+    .order-receipt-list { margin: 0 0 10px; padding-left: 18px; font-size: 0.82rem; line-height: 1.45; }
+    .order-receipt-total { font-weight: 800; font-size: 0.92rem; margin-bottom: 10px; }
   </style>
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAkq7SF00-EEqRUNLQW3webhSs4YQPckgQ64GAzkGDPMAb5ZEV-K9kNhcjk0lBr8oNpRFUZCy2ANm_oF4&currency=USD&intent=capture&components=buttons"></script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -1459,20 +1492,13 @@
     </div>
     <div class="drawer-body" id="cartItemsContainer"></div>
     <div class="drawer-footer">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:0.9rem;color:var(--muted);font-weight:600;" id="cartItemCount">Estimated Subtotal</span>
+      <div class="order-receipt" id="cartOrderReceipt" role="status" aria-live="polite"></div>
+      <div id="cartSubtotalRow" style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.9rem;color:var(--muted);font-weight:600;" id="cartItemCount">Subtotal</span>
         <strong style="font-size:1.25rem;" id="cartSubtotal">$0.00</strong>
       </div>
-      <div class="order-summary-box" id="cartOrderSummary">Your cart is empty.</div>
-      <div class="cart-note-warning" id="cartNoteWarning"></div>
-      <div class="checkout-steps-hint">
-        <ol>
-          <li>Choose your scents &amp; tap <strong>Copy Order &amp; Pay with PayPal</strong></li>
-          <li>Paste your list into PayPal's scent note box &amp; finish checkout</li>
-        </ol>
-      </div>
-      <a href="https://www.paypal.com/ncp/payment/E24BSNS7TDUSS" class="btn-gold" id="cartCheckoutBtn" target="_blank" rel="noopener noreferrer">Copy Order &amp; Pay with PayPal</a>
-      <button type="button" class="btn-outline" id="copySummaryBtn">Copy Summary Only</button>
+      <div class="sdk-status" id="cartSdkStatus" role="status" aria-live="polite"></div>
+      <div class="sdk-buttons-wrap" id="paypal-sdk-buttons" hidden></div>
     </div>
   </aside>
 
@@ -1574,12 +1600,23 @@
       quantity += 1;
       updatePricingUI();
     });
-    // Shared Cross-Product Cart State
-    const SHARED_CART_KEY = "ggbo_shared_cart_v1";
+    // Shared Cross-Product Cart State (PayPal JS SDK Checkout)
+    let ggboSdkRendered = false;
+    let ggboLastCartEmpty = true;
+
+    function ggboToCents(price) {
+      return Math.max(0, Math.round(Number(price || 0) * 100));
+    }
+    function ggboCentsToVal(cents) {
+      return (Math.max(0, Math.round(Number(cents || 0))) / 100).toFixed(2);
+    }
+    function ggboTrunc(str, maxLen) {
+      return String(str || "").trim().slice(0, maxLen);
+    }
 
     function loadCart() {
       try {
-        const raw = localStorage.getItem(SHARED_CART_KEY);
+        const raw = localStorage.getItem("ggbo_shared_cart_v1");
         const parsed = JSON.parse(raw || "[]");
         if (!Array.isArray(parsed)) return [];
         return parsed.filter((item) =>
@@ -1606,56 +1643,7 @@
     }
 
     function saveCart() {
-      try { localStorage.setItem(SHARED_CART_KEY, JSON.stringify(cart)); } catch (e) {}
-    }
-
-    function copyTextFallback(text) {
-      return new Promise((resolve, reject) => {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
-            try {
-              const ta = document.createElement("textarea");
-              ta.value = text;
-              ta.setAttribute("readonly", "");
-              ta.style.position = "fixed";
-              ta.style.left = "-9999px";
-              document.body.appendChild(ta);
-              ta.select();
-              const ok = document.execCommand("copy");
-              document.body.removeChild(ta);
-              if (ok) resolve(true);
-              else reject(new Error("copy failed"));
-            } catch (err) {
-              reject(err);
-            }
-          });
-        } else {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "fixed";
-            ta.style.left = "-9999px";
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand("copy");
-            document.body.removeChild(ta);
-            if (ok) resolve(true);
-            else reject(new Error("copy failed"));
-          } catch (err) {
-            reject(err);
-          }
-        }
-      });
-    }
-
-    function compactSizeLabel(item) {
-      const src = String(item.shortLabel || item.sizeLabel || "").toLowerCase();
-      if (src.includes("10")) return "10ml";
-      if (src.includes("15")) return "15ml";
-      if (src.includes("spray")) return "1oz spray";
-      if (src.includes("1 oz")) return "1oz";
-      return String(item.shortLabel || item.sizeLabel || "").trim();
+      try { localStorage.setItem("ggbo_shared_cart_v1", JSON.stringify(cart)); } catch (e) {}
     }
 
     function escHtml(str) {
@@ -1664,18 +1652,146 @@
       }[ch]));
     }
 
-    function buildFormelleOrderUrl(summary) {
-      const params = new URLSearchParams({
-        form: FORMELLE_FORM_ID,
-        item: "Multi-scent cart order (" + cart.reduce((a, i) => a + i.qty, 0) + " items)",
-        category: "Multi-scent Order",
-        ref: window.location.href
+    function ggboSetSdkStatus(msg, tone) {
+      const el = document.getElementById("cartSdkStatus");
+      if (!el) return;
+      if (!msg) {
+        el.textContent = "";
+        el.className = "sdk-status";
+        return;
+      }
+      el.textContent = msg;
+      el.className = "sdk-status show" + (tone ? " " + tone : "");
+    }
+
+    function ggboHideReceipt() {
+      const rec = document.getElementById("cartOrderReceipt");
+      if (rec) {
+        rec.classList.remove("show");
+        rec.innerHTML = "";
+      }
+    }
+
+    function ggboShowReceipt(orderId, buyerFirst, totalCents, purchasedItems) {
+      const rec = document.getElementById("cartOrderReceipt");
+      if (!rec) return;
+      const greeting = buyerFirst ? `Thank you, ${escHtml(buyerFirst)}!` : "Thank you for your order!";
+      const itemsHtml = purchasedItems.map((it) => {
+        const lineCents = ggboToCents(it.price) * it.qty;
+        return `<li>${escHtml(it.title)} — ${escHtml(it.sizeLabel)} × ${it.qty} ($${ggboCentsToVal(lineCents)})</li>`;
+      }).join("");
+      rec.innerHTML = `
+        <h4>Order Confirmed</h4>
+        <p>${greeting} Your payment has been captured.</p>
+        <p><strong>Order ID:</strong> ${escHtml(orderId || "Confirmed")}</p>
+        <ul class="order-receipt-list">${itemsHtml}</ul>
+        <div class="order-receipt-total">Total Paid: $${ggboCentsToVal(totalCents)} USD</div>
+        <button type="button" class="btn-outline" id="ggboKeepShoppingBtn" style="width:100%;">Keep Shopping</button>
+      `;
+      rec.classList.add("show");
+      const keepBtn = document.getElementById("ggboKeepShoppingBtn");
+      if (keepBtn) keepBtn.addEventListener("click", closeDrawers);
+    }
+
+    function ggboBuildPayPalOrder(cartItems) {
+      let itemTotalCents = 0;
+      let totalQty = 0;
+      const ppItems = cartItems.map((item) => {
+        const qty = Math.max(1, Math.floor(Number(item.qty) || 1));
+        const unitCents = ggboToCents(item.price);
+        itemTotalCents += unitCents * qty;
+        totalQty += qty;
+        return {
+          name: ggboTrunc(`${item.title} — ${item.sizeLabel}`, 127),
+          quantity: String(qty),
+          unit_amount: { currency_code: "USD", value: ggboCentsToVal(unitCents) },
+          category: "PHYSICAL_GOODS"
+        };
       });
-      if (summary && summary.length <= 400) params.set("notes", summary);
-      return FORMELLE_BASE_URL + "?" + params.toString();
+      const totalValue = ggboCentsToVal(itemTotalCents);
+      return {
+        description: ggboTrunc(`golden glow body oils order (${totalQty} ${totalQty === 1 ? "item" : "items"})`, 127),
+        amount: {
+          currency_code: "USD",
+          value: totalValue,
+          breakdown: {
+            item_total: { currency_code: "USD", value: totalValue }
+          }
+        },
+        items: ppItems
+      };
+    }
+
+    function ggboRenderPayPalButtons(forceRender) {
+      const wrap = document.getElementById("paypal-sdk-buttons");
+      if (!wrap) return;
+      const isEmpty = !cart.length;
+      if (isEmpty) {
+        wrap.hidden = true;
+        wrap.innerHTML = "";
+        ggboSdkRendered = false;
+        ggboLastCartEmpty = true;
+        return;
+      }
+      wrap.hidden = false;
+      const transitionedFromEmpty = ggboLastCartEmpty && !isEmpty;
+      ggboLastCartEmpty = false;
+
+      if (!window.paypal || typeof window.paypal.Buttons !== "function") {
+        ggboSetSdkStatus("PayPal checkout buttons could not load (an ad blocker or network filter may be blocking paypal.com). Please refresh or disable blockers for checkout.", "error");
+        return;
+      }
+      if (ggboSdkRendered && !forceRender && !transitionedFromEmpty) return;
+
+      wrap.innerHTML = "";
+      ggboSdkRendered = true;
+      window.paypal.Buttons({
+        style: { layout: "vertical", shape: "pill", label: "paypal" },
+        createOrder: (_data, actions) => {
+          ggboSetSdkStatus("", "");
+          const liveItems = loadCart();
+          if (!liveItems.length) {
+            ggboSetSdkStatus("Your cart is empty. Add a fragrance first.", "info");
+            return Promise.reject(new Error("Empty cart"));
+          }
+          const purchaseUnit = ggboBuildPayPalOrder(liveItems);
+          return actions.order.create({
+            application_context: {
+              shipping_preference: "GET_FROM_FILE",
+              brand_name: "golden glow body oils"
+            },
+            purchase_units: [purchaseUnit]
+          });
+        },
+        onApprove: (_data, actions) => {
+          ggboSetSdkStatus("Completing your order...", "info");
+          const snapshotItems = loadCart();
+          const snapshotCents = snapshotItems.reduce((sum, it) => sum + ggboToCents(it.price) * it.qty, 0);
+          return actions.order.capture().then((details) => {
+            const orderId = (details && details.id) || "";
+            const buyerFirst = (details && details.payer && details.payer.name && details.payer.name.given_name) || "";
+            cart = [];
+            saveCart();
+            ggboSetSdkStatus("", "");
+            renderCart();
+            ggboShowReceipt(orderId, buyerFirst, snapshotCents, snapshotItems);
+          });
+        },
+        onCancel: () => {
+          ggboSetSdkStatus("Payment canceled — your cart is still saved.", "info");
+        },
+        onError: () => {
+          ggboSetSdkStatus("Could not complete PayPal checkout. Your cart is still saved — please try again.", "error");
+        }
+      }).render("#paypal-sdk-buttons").catch(() => {
+        ggboSdkRendered = false;
+        ggboSetSdkStatus("PayPal checkout buttons failed to initialize. Please refresh and try again.", "error");
+      });
     }
 
     function addToCart(sizeIdx, qty) {
+      ggboHideReceipt();
+      ggboSetSdkStatus("", "");
       const size = SIZES[sizeIdx];
       cart = loadCart();
       const existing = cart.find((item) => item.slug === PRODUCT.slug && item.sizeId === size.id);
@@ -1703,17 +1819,6 @@
       showToast(`Added ${qty} × ${size.shortLabel} to cart`);
     }
 
-    function buildSummaryText() {
-      if (!cart.length) return "Your cart is empty.";
-      let total = 0;
-      const parts = cart.map((item) => {
-        const sub = item.price * item.qty;
-        total += sub;
-        return `${item.title} ${compactSizeLabel(item)} x${item.qty} (${fmt(sub)})`;
-      });
-      return `golden glow: ${parts.join(", ")} | Est. ${fmt(total)}`;
-    }
-
     function renderCart() {
       const totalCount = cart.reduce((acc, i) => acc + i.qty, 0);
       const badgeEl = document.getElementById("cartBadge");
@@ -1722,18 +1827,19 @@
       const countEl = document.getElementById("cartItemCount");
       if (countEl) {
         countEl.textContent = totalCount > 0
-          ? `${totalCount} ${totalCount === 1 ? "item" : "items"} · Estimated Subtotal`
-          : "Estimated Subtotal";
+          ? `${totalCount} ${totalCount === 1 ? "item" : "items"} · Subtotal`
+          : "Subtotal";
       }
 
       const container = document.getElementById("cartItemsContainer");
-      let total = 0;
+      let totalCents = 0;
       if (!cart.length) {
         container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">Your cart is empty. Pick a scent &amp; size to get started.</p>`;
       } else {
         container.innerHTML = cart.map((item, idx) => {
-          const sub = item.price * item.qty;
-          total += sub;
+          const unitCents = ggboToCents(item.price);
+          const lineCents = unitCents * item.qty;
+          totalCents += lineCents;
           const imgHtml = item.img
             ? `<img class="cart-thumb" src="${escHtml(item.img)}" alt="${escHtml(item.title)}" />`
             : `<div class="cart-thumb" style="display:flex;align-items:center;justify-content:center;background:#F5EFE2;color:#8A5A00;font-weight:700;">GG</div>`;
@@ -1743,7 +1849,7 @@
               ${imgHtml}
               <div>
                 <a class="cart-item-link" href="${hrefAttr}">${escHtml(item.title)}</a>
-                <div class="cart-item-size">${escHtml(item.sizeLabel)} · ${fmt(item.price)} (${fmt(sub)})</div>
+                <div class="cart-item-size">${escHtml(item.sizeLabel)} · $${ggboCentsToVal(unitCents)} ($${ggboCentsToVal(lineCents)})</div>
                 <div class="cart-item-controls">
                   <div class="mini-stepper">
                     <button type="button" data-action="dec" data-idx="${idx}" aria-label="Decrease quantity">−</button>
@@ -1772,24 +1878,13 @@
         });
       }
 
-      document.getElementById("cartSubtotal").textContent = fmt(total);
-      const summary = buildSummaryText();
-      document.getElementById("cartOrderSummary").textContent = summary;
-
-      const warnEl = document.getElementById("cartNoteWarning");
-      if (warnEl) {
-        if (cart.length && summary.length > 200) {
-          const formUrl = buildFormelleOrderUrl(summary);
-          warnEl.innerHTML = `Your list is <strong>${summary.length} characters</strong> (PayPal's note box fits 200). Paste what fits, or <a href="${escHtml(formUrl)}" target="_blank" rel="noopener noreferrer">send your full list via our contact form →</a>`;
-          warnEl.classList.add("show");
-        } else {
-          warnEl.classList.remove("show");
-          warnEl.textContent = "";
-        }
+      document.getElementById("cartSubtotal").textContent = "$" + ggboCentsToVal(totalCents);
+      const drawerEl = document.getElementById("cartDrawer");
+      if (drawerEl && drawerEl.classList.contains("open")) {
+        ggboRenderPayPalButtons(false);
+      } else if (!cart.length) {
+        ggboRenderPayPalButtons(false);
       }
-
-      const checkoutBtn = document.getElementById("cartCheckoutBtn");
-      if (checkoutBtn) checkoutBtn.href = PAYPAL_VARIANTS_LINK;
     }
 
     document.getElementById("addToCartBtn").addEventListener("click", () => {
@@ -1800,28 +1895,8 @@
       addToCart(selectedSizeIndex, quantity);
       openDrawer("cartDrawer");
     });
-    document.getElementById("copySummaryBtn").addEventListener("click", () => {
-      const txt = buildSummaryText();
-      if (!cart.length) {
-        showToast("Your cart is empty");
-        return;
-      }
-      copyTextFallback(txt)
-        .then(() => showToast("Order summary copied!"))
-        .catch(() => showToast("Ready to copy from the summary box above"));
-    });
-    const cartCheckoutEl = document.getElementById("cartCheckoutBtn");
-    if (cartCheckoutEl) {
-      cartCheckoutEl.addEventListener("click", () => {
-        if (!cart.length) return;
-        const txt = buildSummaryText();
-        copyTextFallback(txt)
-          .then(() => showToast("Order copied! Paste into PayPal's scent note box."))
-          .catch(() => showToast("Copy from the summary box & paste in PayPal."));
-      });
-    }
     window.addEventListener("storage", (e) => {
-      if (e.key === SHARED_CART_KEY) {
+      if (e.key === "ggbo_shared_cart_v1") {
         cart = loadCart();
         renderCart();
       }
@@ -1838,6 +1913,7 @@
       closeDrawers();
       overlay.classList.add("open");
       document.getElementById(id).classList.add("open");
+      if (id === "cartDrawer") ggboRenderPayPalButtons(false);
     }
     document.getElementById("openCartBtn").addEventListener("click", () => openDrawer("cartDrawer"));
     document.getElementById("openMenuBtn").addEventListener("click", () => openDrawer("menuDrawer"));
