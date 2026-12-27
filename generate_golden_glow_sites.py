@@ -833,9 +833,9 @@ def build_product_html(product: dict) -> str:
             **s,
             "stock": None,
             "stockLabel": "In stock",
-            "paypalLink": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS",
-            "paypalAddToCartUrl": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS",
-            "hostedCartButtonId": "E24BSNS7TDUSS",
+            "paypalLink": "#cartDrawer",
+            "paypalAddToCartUrl": "#cartDrawer",
+            "hostedCartButtonId": "",
         }
         for s in STANDARD_SIZES
     ], ensure_ascii=False)
@@ -2103,8 +2103,8 @@ def build_product_html(product: dict) -> str:
 
         <div class="cta-stack">
           <button type="button" class="btn-primary" id="addToCartBtn">Add to Cart — $4.99</button>
-          <a href="#" class="btn-gold" id="buyNowBtn" target="_blank" rel="noopener noreferrer">Buy Now with PayPal — $4.99</a>
-          <a href="#" class="btn-outline" id="viewPayPalCartBtn" target="_blank" rel="noopener noreferrer">Pay with PayPal</a>
+          <a href="#cartDrawer" class="btn-gold" id="buyNowBtn">Buy Now with PayPal — $4.99</a>
+          <a href="#cartDrawer" class="btn-outline" id="viewPayPalCartBtn">Pay with PayPal</a>
         </div>
 
         <p class="paypal-note">Confirm your matching size &amp; quantity on the PayPal checkout screen. Unlimited stock — ready to ship.</p>
@@ -2277,7 +2277,7 @@ def build_product_html(product: dict) -> str:
       </div>
       <div class="sticky-actions">
         <button type="button" class="sticky-btn add" id="stickyAddBtn">Add to Cart</button>
-        <a href="#" class="sticky-btn buy" id="stickyBuyBtn" target="_blank" rel="noopener noreferrer">Buy Now</a>
+        <a href="#cartDrawer" class="sticky-btn buy" id="stickyBuyBtn">Buy Now</a>
       </div>
     </div>
   </div>
@@ -2301,7 +2301,7 @@ def build_product_html(product: dict) -> str:
       <a href="{GENERIC_FORMELLE_URL}" class="menu-link-item" target="_blank" rel="noopener noreferrer">
         <span>✉️</span><span>General Contact Form</span>
       </a>
-      <a href="#" class="menu-link-item" id="menuPayPalCartLink" target="_blank" rel="noopener noreferrer">
+      <a href="#cartDrawer" class="menu-link-item" id="menuPayPalCartLink">
         <span>🛒</span><span>Pay with PayPal</span>
       </a>
       <a href="#checkoutSection" class="menu-link-item" data-close-drawers>
@@ -2335,8 +2335,8 @@ def build_product_html(product: dict) -> str:
     // =========================================================================
     const PAYPAL_CART_MODE = "variants"; // "hosted-cart" | "variants" | "per-size"
     const PAYPAL_MERCHANT_ID = "DYJ2XM3K6SJ9E";
-    const PAYPAL_VIEW_CART_URL = "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS";
-    const PAYPAL_VARIANTS_LINK = "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS";
+    const PAYPAL_VIEW_CART_URL = "#cartDrawer";
+    const PAYPAL_VARIANTS_LINK = "#cartDrawer";
     const FORMELLE_BASE_URL = "{FORMELLE_BASE_URL}";
     const FORMELLE_FORM_ID = "{FORMELLE_FORM_ID}";
     const GENERIC_FORMELLE_URL = "{GENERIC_FORMELLE_URL}";
@@ -2373,9 +2373,29 @@ def build_product_html(product: dict) -> str:
     }}
 
     // Wire PayPal View Cart links
-    ["viewPayPalCartBtn", "menuPayPalCartLink", "drawerPayPalCartBtn"].forEach((id) => {{
+        // ggbo-sdk-buy-now-wired: route all Buy Now / Pay with PayPal buttons to live SDK cart drawer
+    ["buyNowBtn", "stickyBuyBtn"].forEach((id) => {{
       const el = document.getElementById(id);
-      if (el) el.href = PAYPAL_VIEW_CART_URL;
+      if (!el) return;
+      el.href = "#cartDrawer";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      el.addEventListener("click", (e) => {{
+        e.preventDefault();
+        addToCart(selectedSizeIndex, quantity);
+        openDrawer("cartDrawer");
+      }});
+    }});
+    ["viewPayPalCartBtn", "menuPayPalCartLink"].forEach((id) => {{
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.href = "#cartDrawer";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      el.addEventListener("click", (e) => {{
+        e.preventDefault();
+        openDrawer("cartDrawer");
+      }});
     }});
 
     // Render Size Buttons
@@ -2411,11 +2431,11 @@ def build_product_html(product: dict) -> str:
       document.getElementById("addToCartBtn").textContent = `Add to Cart — ${{fmt(subtotal)}}`;
       const buyBtn = document.getElementById("buyNowBtn");
       buyBtn.textContent = `Buy Now with PayPal — ${{fmt(subtotal)}}`;
-      buyBtn.href = activeCheckoutLink(size);
+      buyBtn.href = "#cartDrawer";
 
       document.getElementById("stickySizeLabel").textContent = `${{size.label}} · Qty ${{quantity}}`;
       document.getElementById("stickyPrice").textContent = fmt(subtotal);
-      document.getElementById("stickyBuyBtn").href = activeCheckoutLink(size);
+      document.getElementById("stickyBuyBtn").href = "#cartDrawer";
     }}
 
     document.getElementById("qtyMinus").addEventListener("click", () => {{
@@ -2923,8 +2943,8 @@ Standalone 1-item website (no PWA / no Install App button).
 ## Before Going Live
 Open `index.html` and live PayPal constants are pre-wired (edit anytime):
 - `PAYPAL_MERCHANT_ID`: `DYJ2XM3K6SJ9E`
-- `PAYPAL_VIEW_CART_URL`: `https://www.paypal.com/ncp/payment/E24BSNS7TDUSS`
-- `PAYPAL_VARIANTS_LINK`: `https://www.paypal.com/ncp/payment/E24BSNS7TDUSS`
+- `PAYPAL_VIEW_CART_URL`: `#cartDrawer`
+- `PAYPAL_VARIANTS_LINK`: `#cartDrawer`
 - Per-size `paypalLink`, `paypalAddToCartUrl`, and `hostedCartButtonId` inside `SIZES`
 - Or paste your PayPal Business Add to Cart snippet directly inside `#paypal-cart-container`.
 """

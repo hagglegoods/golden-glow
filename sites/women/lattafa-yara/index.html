@@ -1256,8 +1256,8 @@
 
         <div class="cta-stack">
           <button type="button" class="btn-primary" id="addToCartBtn">Add to Cart — $4.99</button>
-          <a href="#" class="btn-gold" id="buyNowBtn" target="_blank" rel="noopener noreferrer">Buy Now with PayPal — $4.99</a>
-          <a href="#" class="btn-outline" id="viewPayPalCartBtn" target="_blank" rel="noopener noreferrer">Pay with PayPal</a>
+          <a href="#cartDrawer" class="btn-gold" id="buyNowBtn">Buy Now with PayPal — $4.99</a>
+          <a href="#cartDrawer" class="btn-outline" id="viewPayPalCartBtn">Pay with PayPal</a>
         </div>
 
         <p class="paypal-note">Confirm your matching size &amp; quantity on the PayPal checkout screen. Unlimited stock — ready to ship.</p>
@@ -1452,7 +1452,7 @@
       </div>
       <div class="sticky-actions">
         <button type="button" class="sticky-btn add" id="stickyAddBtn">Add to Cart</button>
-        <a href="#" class="sticky-btn buy" id="stickyBuyBtn" target="_blank" rel="noopener noreferrer">Buy Now</a>
+        <a href="#cartDrawer" class="sticky-btn buy" id="stickyBuyBtn">Buy Now</a>
       </div>
     </div>
   </div>
@@ -1476,7 +1476,7 @@
       <a href="https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e" class="menu-link-item" target="_blank" rel="noopener noreferrer">
         <span>✉️</span><span>General Contact Form</span>
       </a>
-      <a href="#" class="menu-link-item" id="menuPayPalCartLink" target="_blank" rel="noopener noreferrer">
+      <a href="#cartDrawer" class="menu-link-item" id="menuPayPalCartLink">
         <span>🛒</span><span>Pay with PayPal</span>
       </a>
       <a href="#checkoutSection" class="menu-link-item" data-close-drawers>
@@ -1510,8 +1510,8 @@
     // =========================================================================
     const PAYPAL_CART_MODE = "variants"; // "hosted-cart" | "variants" | "per-size"
     const PAYPAL_MERCHANT_ID = "DYJ2XM3K6SJ9E";
-    const PAYPAL_VIEW_CART_URL = "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS";
-    const PAYPAL_VARIANTS_LINK = "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS";
+    const PAYPAL_VIEW_CART_URL = "#cartDrawer";
+    const PAYPAL_VARIANTS_LINK = "#cartDrawer";
     const FORMELLE_BASE_URL = "https://formelle.appyss.store/";
     const FORMELLE_FORM_ID = "7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
     const GENERIC_FORMELLE_URL = "https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
@@ -1530,7 +1530,7 @@
     })();
     const _supportBtnInit = document.getElementById("supportFormBtn");
     if (_supportBtnInit) _supportBtnInit.href = FORMELLE_INQUIRY_URL;
-    const SIZES = [{"id": "10ml-rollon", "label": "10 ml. roll-on Bottle", "shortLabel": "10 ml roll-on", "price": 4.99, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "paypalAddToCartUrl": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "hostedCartButtonId": "E24BSNS7TDUSS"}, {"id": "15ml-bottle", "label": "15 ml. bottle", "shortLabel": "15 ml bottle", "price": 7.99, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "paypalAddToCartUrl": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "hostedCartButtonId": "E24BSNS7TDUSS"}, {"id": "1oz-bottle", "label": "1 oz. bottle", "shortLabel": "1 oz bottle", "price": 12.0, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "paypalAddToCartUrl": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "hostedCartButtonId": "E24BSNS7TDUSS"}, {"id": "1oz-spray", "label": "1 oz. spray bottle", "shortLabel": "1 oz spray", "price": 12.99, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "paypalAddToCartUrl": "https://www.paypal.com/ncp/payment/E24BSNS7TDUSS", "hostedCartButtonId": "E24BSNS7TDUSS"}];
+    const SIZES = [{"id": "10ml-rollon", "label": "10 ml. roll-on Bottle", "shortLabel": "10 ml roll-on", "price": 4.99, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "#cartDrawer", "paypalAddToCartUrl": "#cartDrawer", "hostedCartButtonId": ""}, {"id": "15ml-bottle", "label": "15 ml. bottle", "shortLabel": "15 ml bottle", "price": 7.99, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "#cartDrawer", "paypalAddToCartUrl": "#cartDrawer", "hostedCartButtonId": ""}, {"id": "1oz-bottle", "label": "1 oz. bottle", "shortLabel": "1 oz bottle", "price": 12.0, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "#cartDrawer", "paypalAddToCartUrl": "#cartDrawer", "hostedCartButtonId": ""}, {"id": "1oz-spray", "label": "1 oz. spray bottle", "shortLabel": "1 oz spray", "price": 12.99, "weightLb": "TBD", "dimensions": "TBD", "stock": null, "stockLabel": "In stock", "paypalLink": "#cartDrawer", "paypalAddToCartUrl": "#cartDrawer", "hostedCartButtonId": ""}];
 
         const CART_KEY = "ggbo_shared_cart_v1";
     let selectedSizeIndex = 0; // Default: 10 ml. roll-on Bottle ($4.99)
@@ -1548,9 +1548,29 @@
     }
 
     // Wire PayPal View Cart links
-    ["viewPayPalCartBtn", "menuPayPalCartLink", "drawerPayPalCartBtn"].forEach((id) => {
+        // ggbo-sdk-buy-now-wired: route all Buy Now / Pay with PayPal buttons to live SDK cart drawer
+    ["buyNowBtn", "stickyBuyBtn"].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.href = PAYPAL_VIEW_CART_URL;
+      if (!el) return;
+      el.href = "#cartDrawer";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        addToCart(selectedSizeIndex, quantity);
+        openDrawer("cartDrawer");
+      });
+    });
+    ["viewPayPalCartBtn", "menuPayPalCartLink"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.href = "#cartDrawer";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openDrawer("cartDrawer");
+      });
     });
 
     // Render Size Buttons
@@ -1586,11 +1606,11 @@
       document.getElementById("addToCartBtn").textContent = `Add to Cart — ${fmt(subtotal)}`;
       const buyBtn = document.getElementById("buyNowBtn");
       buyBtn.textContent = `Buy Now with PayPal — ${fmt(subtotal)}`;
-      buyBtn.href = activeCheckoutLink(size);
+      buyBtn.href = "#cartDrawer";
 
       document.getElementById("stickySizeLabel").textContent = `${size.label} · Qty ${quantity}`;
       document.getElementById("stickyPrice").textContent = fmt(subtotal);
-      document.getElementById("stickyBuyBtn").href = activeCheckoutLink(size);
+      document.getElementById("stickyBuyBtn").href = "#cartDrawer";
     }
 
     document.getElementById("qtyMinus").addEventListener("click", () => {
