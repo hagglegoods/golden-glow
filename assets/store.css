@@ -1194,3 +1194,228 @@
   overflow: visible;
   max-height: none;
 }
+/* ggbo-bottle-carousel: 3-slide product gallery & dynamic round bottle labels */
+#bottleFrame[data-ggbo-carousel] {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #FFFFFF;
+  border: 1px solid #E9E2D5;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+  touch-action: pan-y;
+}
+.ggbo-carousel-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.ggbo-carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+}
+.ggbo-carousel-slide--medallion {
+  padding: 20px;
+  box-sizing: border-box;
+}
+.ggbo-carousel-slide--mockup {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #FAF8F4;
+}
+.ggbo-mockup-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.ggbo-mockup-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ggbo-bottle-label {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #C8922E;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.14), inset 0 0 0 1px rgba(200, 146, 46, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8% 7%;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: inline-size;
+  color: #111111;
+}
+.ggbo-lbl-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5px, 10cqw, 10px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: #C8922E;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  margin-bottom: 3cqw;
+  white-space: nowrap;
+}
+.ggbo-lbl-name {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(4px, 12.5cqw, 14px);
+  line-height: 1.08;
+  font-weight: 800;
+  color: #111111;
+  max-width: 94%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ggbo-lbl-cat {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(3px, 8.2cqw, 9px);
+  line-height: 1.1;
+  font-weight: 600;
+  color: #444444;
+  margin-top: 2.5cqw;
+  max-width: 92%;
+}
+.ggbo-lbl-size {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(3px, 8.5cqw, 9.5px);
+  line-height: 1.08;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 2.5cqw;
+  padding-top: 2cqw;
+  border-top: 1px solid #E9E2D5;
+  width: 72%;
+  white-space: nowrap;
+}
+.ggbo-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #E9E2D5;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.12);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  padding: 0;
+}
+.ggbo-carousel-btn:hover {
+  background: #FFFFFF;
+  border-color: #C8922E;
+}
+.ggbo-carousel-prev { left: 10px; }
+.ggbo-carousel-next { right: 10px; }
+.ggbo-carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #E9E2D5;
+}
+.ggbo-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #C8922E;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.ggbo-carousel-dot.is-active {
+  background: #C8922E;
+}
+.ggbo-carousel-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.ggbo-carousel-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1.5px solid #E9E2D5;
+  background: #FFFFFF;
+  color: #111111;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+.ggbo-carousel-thumb:hover {
+  border-color: #C8922E;
+}
+.ggbo-carousel-thumb.is-active {
+  border-color: #C8922E;
+  box-shadow: 0 2px 10px rgba(200, 146, 46, 0.22);
+}
+.ggbo-carousel-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.ggbo-carousel-thumb span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #111111;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .ggbo-bottle-label {
+    border-width: 1.25px;
+    padding: 6% 5%;
+  }
+  .ggbo-carousel-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .ggbo-carousel-thumbs {
+    gap: 8px;
+  }
+  .ggbo-carousel-thumb span {
+    font-size: 0.66rem;
+  }
+}
