@@ -1,0 +1,25 @@
+{
+  "name": "golden glow body oils",
+  "short_name": "golden glow",
+  "description": "Designer-inspired body oils and fragrance directory by golden glow body oils.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF6EC",
+  "theme_color": "#C8922E",
+  "icons": [
+    {
+      "src": "assets/golden-glow-logo.png",
+      "sizes": "246x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/golden-glow-logo.png",
+      "sizes": "246x256",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
