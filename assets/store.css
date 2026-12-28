@@ -1243,26 +1243,7 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-.ggbo-bottle-label {
-  position: absolute;
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 2px solid #C8922E;
-  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.14), inset 0 0 0 1px rgba(200, 146, 46, 0.18);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 8% 7%;
-  box-sizing: border-box;
-  overflow: hidden;
-  pointer-events: none;
-  container-type: inline-size;
-  color: #111111;
-}
+.ggbo-bottle-label { position: absolute; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); padding: 0; border: none; background: transparent; box-shadow: none; pointer-events: none; line-height: 0; } .ggbo-bottle-label svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 6px rgba(17,17,17,0.10)); }
 .ggbo-lbl-brand {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(3.5px, 10cqw, 10px);
