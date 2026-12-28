@@ -808,4 +808,4 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initBottleCarousel);
 } else {
   initBottleCarousel();
-}
+}(function () { var target = "https://www.youtube.com/@goldenglowoils"; function rewrite() { var links = document.querySelectorAll('a[href*="@hagglegoods"], a[href*="youtube.com/@hagglegoods"]'); for (var i = 0; i < links.length; i++) { if (links[i].getAttribute("href") !== target) links[i].setAttribute("href", target); } } if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", rewrite); } else { rewrite(); } })();
