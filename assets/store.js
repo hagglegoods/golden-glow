@@ -8,8 +8,8 @@
     const PAYPAL_VIEW_CART_URL = "#cartDrawer";
     const PAYPAL_VARIANTS_LINK = "#cartDrawer";
     const FORMELLE_BASE_URL = "https://formelle.appyss.store/";
-    const FORMELLE_FORM_ID = "7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
-    const GENERIC_FORMELLE_URL = "https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
+    const FORMELLE_FORM_ID = "d88cb832-d32e-4ba8-b1d9-818c3bce747a";
+    const GENERIC_FORMELLE_URL = "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a";
     const FORMELLE_FORM_URL = GENERIC_FORMELLE_URL;
     const YOUTUBE_URL = "https://www.youtube.com/@hagglegoods";
 
@@ -601,3 +601,26 @@
     updateQuiz();
     renderDrydown(Number(slider.value));
   
+// Rewrite legacy Formelle links and General Contact Form labels
+(function () {
+  const OLD_FORM_ID = "7dbc9775-7ade-4d13-9f1e-6f53e2d4915e";
+  const NEW_FORM_ID = "d88cb832-d32e-4ba8-b1d9-818c3bce747a";
+  const OLD_LABEL = "General Contact Form";
+  const NEW_LABEL = "Contact Us";
+  function rewriteFormelleLinks() {
+    document.querySelectorAll('a[href*="formelle.appyss.store"]').forEach((a) => {
+      const href = a.getAttribute("href");
+      if (href && href.includes(OLD_FORM_ID)) a.setAttribute("href", href.split(OLD_FORM_ID).join(NEW_FORM_ID));
+    });
+    document.querySelectorAll('a, button, [role="menuitem"], .nav-link, li').forEach((el) => {
+      if (!el.textContent || !el.textContent.includes(OLD_LABEL)) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.includes(OLD_LABEL)) node.nodeValue = node.nodeValue.split(OLD_LABEL).join(NEW_LABEL);
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", rewriteFormelleLinks);
+  else rewriteFormelleLinks();
+})();
