@@ -654,16 +654,16 @@ function initBottleCarousel() {
   var bulkSrc = "../../../assets/templates/bottles-bulk-blank.jpg";
 
   var smallLabels = [
-    { left: "20.0%", top: "63.0%", width: "9.8%", size: "10 ml. Roll-on", idx: 0 },
-    { left: "36.5%", top: "66.5%", width: "13.2%", size: "15 ml.", idx: 1 },
-    { left: "56.4%", top: "62.5%", width: "15.8%", size: "1 oz.", idx: 2 },
-    { left: "78.5%", top: "62.5%", width: "15.8%", size: "1 oz. Spray", idx: 3 }
+    { left: "17.5%", top: "62.0%", width: "11.5%", size: "10 ml. Roll-on", idx: 0 },
+    { left: "35.5%", top: "61.0%", width: "15.5%", size: "15 ml.", idx: 1 },
+    { left: "56.5%", top: "58.0%", width: "17.5%", size: "1 oz.", idx: 2 },
+    { left: "79.5%", top: "58.0%", width: "18.0%", size: "1 oz. Spray", idx: 3 }
   ];
 
   var bulkLabels = [
-    { left: "25.0%", top: "66.0%", width: "15.0%", size: "4 oz. Bottle", idx: 4 },
-    { left: "48.2%", top: "61.5%", width: "17.6%", size: "8 oz. Bottle", idx: 5 },
-    { left: "73.8%", top: "56.5%", width: "20.8%", size: "16 oz. Bottle", idx: 6 }
+    { left: "23.8%", top: "67.0%", width: "17.5%", size: "4 oz. Bottle", idx: 4 },
+    { left: "48.0%", top: "59.0%", width: "20.5%", size: "8 oz. Bottle", idx: 5 },
+    { left: "75.2%", top: "53.0%", width: "24.0%", size: "16 oz. Bottle", idx: 6 }
   ];
 
   function buildLabel(cfg) {
@@ -671,7 +671,9 @@ function initBottleCarousel() {
     lbl.className = "ggbo-bottle-label";
     lbl.style.left = cfg.left;
     lbl.style.top = cfg.top;
-    lbl.style.width = cfg.width; lbl.style.transform = "translate(-50%, -50%)";
+    lbl.style.setProperty("width", cfg.width, "important");
+    lbl.style.setProperty("height", "auto", "important");
+    lbl.style.setProperty("transform", "translate(-50%, -50%)", "important");
 
     var ns = "http://www.w3.org/2000/svg"; function el(tag, attrs, text) { var n = document.createElementNS(ns, tag); if (attrs) { for (var k in attrs) { if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]); } } if (text !== undefined) n.textContent = text; return n; } function wrapName(str) { var words = str.split(/\s+/); if (str.length <= 13 || words.length <= 1) return [str]; if (str.length <= 28) { var bestIdx = 1, bestDiff = 999, acc = 0; for (var i = 0; i < words.length - 1; i++) { acc += words[i].length + (i > 0 ? 1 : 0); var diff = Math.abs(acc - (str.length - acc - 1)); if (diff < bestDiff) { bestDiff = diff; bestIdx = i + 1; } } return [words.slice(0, bestIdx).join(" "), words.slice(bestIdx).join(" ")]; } var lines = [], cur = "", maxLen = Math.ceil(str.length / 3) + 2; for (var j = 0; j < words.length; j++) { var w = words[j]; var test = cur ? cur + " " + w : w; if (test.length > maxLen && cur && lines.length < 2) { lines.push(cur); cur = w; } else { cur = test; } } if (cur) lines.push(cur); return lines; } var nameLines = wrapName(cleanName); var maxLineLen = 0; for (var m = 0; m < nameLines.length; m++) { if (nameLines[m].length > maxLineLen) maxLineLen = nameLines[m].length; } var nameFontSize = nameLines.length === 1 ? (maxLineLen <= 9 ? 28 : maxLineLen <= 12 ? 25 : 22) : (nameLines.length === 2 ? (maxLineLen <= 10 ? 24 : maxLineLen <= 13 ? 21 : 19) : 19); var lh = Math.round(nameFontSize * 1.15); var firstY = 100 - ((nameLines.length - 1) * lh) / 2 - 4; var subY = firstY + (nameLines.length - 1) * lh + (nameLines.length === 1 ? 22 : 20); var topId = "ggbo-arc-top-" + cfg.idx; var botId = "ggbo-arc-bot-" + cfg.idx; var svg = el("svg", { viewBox: "0 0 200 200", xmlns: ns, "aria-hidden": "true" }); svg.style.width = "100%"; svg.style.height = "auto"; svg.style.display = "block"; var defs = el("defs"); defs.appendChild(el("path", { id: topId, d: "M 28,100 A 72,72 0 0,1 172,100" })); defs.appendChild(el("path", { id: botId, d: "M 26,100 A 74,74 0 0,0 174,100" })); svg.appendChild(defs); svg.appendChild(el("circle", { cx: "100", cy: "100", r: "98", fill: "#FFFFFF" })); svg.appendChild(el("circle", { cx: "100", cy: "100", r: "91", fill: "none", stroke: "#B88E3C", "stroke-width": "2.2" })); var topTxt = el("text", { fill: "#231910", "font-size": "13", "font-weight": "500", "font-family": "Georgia, 'Times New Roman', serif", "letter-spacing": "0.35" }); topTxt.appendChild(el("textPath", { href: "#" + topId, startOffset: "50%", "text-anchor": "middle" }, "golden glow body oils")); svg.appendChild(topTxt); for (var li = 0; li < nameLines.length; li++) { svg.appendChild(el("text", { x: "100", y: String(firstY + li * lh), fill: "#231910", "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif", "font-size": String(nameFontSize), "font-weight": "700", "text-anchor": "middle" }, nameLines[li])); } svg.appendChild(el("text", { x: "100", y: String(subY), fill: "#2B2016", "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif", "font-size": "14", "text-anchor": "middle" }, catLabel)); var botTxt = el("text", { fill: "#231910", "font-size": "13", "font-family": "Georgia, 'Times New Roman', serif", "letter-spacing": "0.3" }); botTxt.appendChild(el("textPath", { href: "#" + botId, startOffset: "50%", "text-anchor": "middle" }, cfg.size)); svg.appendChild(botTxt); lbl.appendChild(svg); return lbl;
   }
