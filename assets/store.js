@@ -624,3 +624,207 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", rewriteFormelleLinks);
   else rewriteFormelleLinks();})();(function(){var FORM_URL="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a";function ensureStyles(){if(document.getElementById("ggboShippingStyle"))return;var st=document.createElement("style");st.id="ggboShippingStyle";st.textContent=".ggbo-ship-overlay{position:fixed;inset:0;z-index:2200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(17,17,17,0.52);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}.ggbo-ship-overlay.is-open{display:flex;}.ggbo-ship-dialog{position:relative;width:100%;max-width:440px;background:#FBF6EC;color:#111111;border:1px solid #E9E2D5;border-radius:16px;padding:26px 24px 24px;box-shadow:0 22px 54px rgba(17,17,17,0.22);font-family:inherit;line-height:1.55;text-align:left;}.ggbo-ship-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #E9E2D5;}.ggbo-ship-title{margin:0;font-size:1.15rem;font-weight:700;color:#111111;letter-spacing:0.01em;}.ggbo-ship-close{width:34px;height:34px;border-radius:999px;border:1px solid #E9E2D5;background:#FFFFFF;color:#111111;font-size:1.35rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color 0.16s ease,color 0.16s ease,background 0.16s ease;}.ggbo-ship-close:hover,.ggbo-ship-close:focus-visible{border-color:#C8922E;color:#C8922E;background:#FFFFFF;outline:none;}.ggbo-ship-main{margin:0 0 12px;font-size:0.96rem;font-weight:600;color:#111111;}.ggbo-ship-note{margin:0 0 10px;font-size:0.9rem;color:#111111;}.ggbo-ship-note:last-child{margin-bottom:0;}.ggbo-ship-note a{color:#C8922E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}.ggbo-ship-note a:hover,.ggbo-ship-note a:focus-visible{color:#111111;}";document.head.appendChild(st);}function closeMenuDrawer(){var btn=document.querySelector("#menuDrawer [data-close-drawers],[data-close-drawers]");if(btn&&typeof btn.click==="function"){btn.click();}document.querySelectorAll(".drawer,#menuDrawer").forEach(function(d){d.classList.remove("open");});document.querySelectorAll(".overlay,#overlay").forEach(function(o){o.classList.remove("open");});}function ensureModal(){var modal=document.getElementById("ggboShippingModal");if(modal)return modal;ensureStyles();modal=document.createElement("div");modal.className="ggbo-ship-overlay";modal.id="ggboShippingModal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","ggboShippingTitle");modal.setAttribute("aria-hidden","true");modal.innerHTML='<div class="ggbo-ship-dialog"><div class="ggbo-ship-head"><h2 class="ggbo-ship-title" id="ggboShippingTitle">Shipping Information</h2><button type="button" class="ggbo-ship-close" id="ggboShippingClose" aria-label="Close Shipping Information">&times;</button></div><p class="ggbo-ship-main">Orders are usually shipped out the same day or the following business day if the item is in stock.</p><p class="ggbo-ship-note">Shipping only &mdash; no local pickup.</p><p class="ggbo-ship-note">If an item is temporarily out of stock or you have a question about your order, reach out using our <a href="'+FORM_URL+'" target="_blank" rel="noopener noreferrer">Contact Us</a> form.</p></div>';document.body.appendChild(modal);var closeBtn=document.getElementById("ggboShippingClose");function closeModal(){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}if(closeBtn)closeBtn.addEventListener("click",closeModal);modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("is-open"))closeModal();});return modal;}function openModal(){var modal=ensureModal();closeMenuDrawer();modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";var closeBtn=document.getElementById("ggboShippingClose");if(closeBtn)closeBtn.focus();}function initShipping(){ensureModal();var drawer=document.getElementById("menuDrawer");if(!drawer)return;if(!drawer.querySelector("[data-ggbo-community]")){var cSib=drawer.querySelector("nav a, .menu-link, .drawer-body a, .drawer-body button:not(.drawer-close)");var cLink=document.createElement("a");cLink.href="/community/";cLink.setAttribute("data-ggbo-community","true");cLink.textContent="Community";if(cSib&&cSib.className){cLink.className=cSib.className;}var cList=drawer.querySelector("nav ul, ul");if(cList){var cLi=document.createElement("li");cLi.appendChild(cLink);var cTarget=Array.from(cList.children).find(function(item){return /contact us|youtube/i.test(item.textContent||"");});if(cTarget)cList.insertBefore(cLi,cTarget);else cList.appendChild(cLi);}else if(cSib&&cSib.parentNode){cSib.parentNode.insertBefore(cLink,cSib);}else{var cBody=drawer.querySelector(".drawer-body, nav")||drawer;cBody.appendChild(cLink);}}if(drawer.querySelector("[data-ggbo-shipping]"))return;var sibling=drawer.querySelector("nav a, .menu-link, .drawer-body a, .drawer-body button:not(.drawer-close)");var btn=document.createElement("button");btn.type="button";btn.setAttribute("data-ggbo-shipping","true");btn.textContent="Shipping";if(sibling&&sibling.className){btn.className=sibling.className;}btn.style.cssText="display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;color:inherit;";btn.addEventListener("click",function(e){e.preventDefault();openModal();});var list=drawer.querySelector("nav ul, ul");if(list){var li=document.createElement("li");li.appendChild(btn);var targetLi=Array.from(list.children).find(function(item){return /contact us|youtube/i.test(item.textContent||"");});if(targetLi)list.insertBefore(li,targetLi);else list.appendChild(li);}else if(sibling&&sibling.parentNode){sibling.parentNode.insertBefore(btn,sibling);}else{var body=drawer.querySelector(".drawer-body, nav")||drawer;body.appendChild(btn);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initShipping);else initShipping();})();(function(){
 })();
+// 3-slide dynamic bottle mockup carousel
+function initBottleCarousel() {
+  var frame = document.getElementById("bottleFrame");
+  if (!frame || frame.hasAttribute("data-ggbo-carousel")) return;
+  frame.setAttribute("data-ggbo-carousel", "true");
+
+  var prod = window.GGBO_PRODUCT || {};
+  var h1 = document.querySelector("h1");
+  var rawName = (prod.name || (h1 ? h1.textContent : "") || "Body Oil").trim();
+  var cleanName = rawName.replace(/\s*\((Men|Women|Unisex)\)\s*$/i, "").trim();
+
+  var rawCat = (prod.category || "").trim();
+  if (!rawCat) {
+    var p = (window.location.pathname || "").toLowerCase();
+    if (p.indexOf("/women/") !== -1 || /\(women\)/i.test(rawName)) rawCat = "Women";
+    else if (p.indexOf("/unisex/") !== -1 || /\(unisex\)/i.test(rawName)) rawCat = "Unisex";
+    else rawCat = "Men";
+  }
+  var catLabel = rawCat.charAt(0).toUpperCase() + rawCat.slice(1).toLowerCase() + " Body Oil";
+
+  var nameLen = cleanName.length;
+  var nameSizeCqw = nameLen > 34 ? "7.6cqw" : nameLen > 26 ? "9cqw" : nameLen > 18 ? "10.5cqw" : "12.5cqw";
+
+  var origImg = frame.querySelector("img");
+  var medallionThumbSrc = origImg ? (origImg.currentSrc || origImg.getAttribute("src") || "") : "";
+
+  var smallSrc = "../../../assets/templates/bottles-small-blank.jpg";
+  var bulkSrc = "../../../assets/templates/bottles-bulk-blank.jpg";
+
+  var smallLabels = [
+    { left: "17.48%", top: "63.0%", width: "10.2%", size: "10 ml. Roll-on" },
+    { left: "35.25%", top: "66.5%", width: "13.6%", size: "15 ml." },
+    { left: "56.40%", top: "62.5%", width: "16.4%", size: "1 oz." },
+    { left: "79.35%", top: "62.5%", width: "16.4%", size: "1 oz. Spray" }
+  ];
+
+  var bulkLabels = [
+    { left: "23.93%", top: "66.0%", width: "15.0%", size: "4 oz. Bottle" },
+    { left: "47.90%", top: "61.5%", width: "17.8%", size: "8 oz. Bottle" },
+    { left: "75.05%", top: "56.5%", width: "21.2%", size: "16 oz. Bottle" }
+  ];
+
+  function buildLabel(cfg) {
+    var lbl = document.createElement("div");
+    lbl.className = "ggbo-bottle-label";
+    lbl.style.left = cfg.left;
+    lbl.style.top = cfg.top;
+    lbl.style.width = cfg.width;
+
+    var l1 = document.createElement("span");
+    l1.className = "ggbo-lbl-brand";
+    l1.textContent = "golden glow body oils";
+
+    var l2 = document.createElement("span");
+    l2.className = "ggbo-lbl-name";
+    l2.style.fontSize = "clamp(4px, " + nameSizeCqw + ", 14px)";
+    l2.textContent = cleanName;
+
+    var l3 = document.createElement("span");
+    l3.className = "ggbo-lbl-cat";
+    l3.textContent = catLabel;
+
+    var l4 = document.createElement("span");
+    l4.className = "ggbo-lbl-size";
+    l4.textContent = cfg.size;
+
+    lbl.appendChild(l1);
+    lbl.appendChild(l2);
+    lbl.appendChild(l3);
+    lbl.appendChild(l4);
+    return lbl;
+  }
+
+  function buildMockupSlide(src, altText, labels) {
+    var slide = document.createElement("div");
+    slide.className = "ggbo-carousel-slide ggbo-carousel-slide--mockup";
+    var stage = document.createElement("div");
+    stage.className = "ggbo-mockup-stage";
+    var img = document.createElement("img");
+    img.className = "ggbo-mockup-bg";
+    img.src = src;
+    img.alt = altText;
+    img.loading = "eager";
+    stage.appendChild(img);
+    for (var i = 0; i < labels.length; i++) {
+      stage.appendChild(buildLabel(labels[i]));
+    }
+    slide.appendChild(stage);
+    return slide;
+  }
+
+  var slide1 = document.createElement("div");
+  slide1.className = "ggbo-carousel-slide ggbo-carousel-slide--medallion";
+  while (frame.firstChild) {
+    slide1.appendChild(frame.firstChild);
+  }
+
+  var slide2 = buildMockupSlide(smallSrc, cleanName + " 4-Bottle Lineup", smallLabels);
+  var slide3 = buildMockupSlide(bulkSrc, cleanName + " 4/8/16 oz. Bulk Bottles", bulkLabels);
+
+  var track = document.createElement("div");
+  track.className = "ggbo-carousel-track";
+  track.appendChild(slide1);
+  track.appendChild(slide2);
+  track.appendChild(slide3);
+  frame.appendChild(track);
+
+  var prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "ggbo-carousel-btn ggbo-carousel-prev";
+  prevBtn.setAttribute("aria-label", "Previous image");
+  prevBtn.innerHTML = "&#8249;";
+
+  var nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "ggbo-carousel-btn ggbo-carousel-next";
+  nextBtn.setAttribute("aria-label", "Next image");
+  nextBtn.innerHTML = "&#8250;";
+
+  frame.appendChild(prevBtn);
+  frame.appendChild(nextBtn);
+
+  var dotsWrap = document.createElement("div");
+  dotsWrap.className = "ggbo-carousel-dots";
+  var dots = [];
+  var thumbsWrap = document.createElement("div");
+  thumbsWrap.className = "ggbo-carousel-thumbs";
+  var thumbSpecs = [
+    { src: medallionThumbSrc, label: "Medallion" },
+    { src: smallSrc, label: "4-Bottle Lineup" },
+    { src: bulkSrc, label: "4/8/16 oz. Bulk" }
+  ];
+  var thumbs = [];
+
+  var idx = 0;
+  function goTo(newIdx) {
+    idx = (newIdx + 3) % 3;
+    track.style.transform = "translateX(-" + (idx * 100) + "%)";
+    for (var j = 0; j < 3; j++) {
+      dots[j].classList.toggle("is-active", j === idx);
+      thumbs[j].classList.toggle("is-active", j === idx);
+    }
+  }
+
+  for (var k = 0; k < 3; k++) {
+    (function (slideIdx) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "ggbo-carousel-dot" + (slideIdx === 0 ? " is-active" : "");
+      d.setAttribute("aria-label", "Show slide " + (slideIdx + 1));
+      d.addEventListener("click", function () { goTo(slideIdx); });
+      dotsWrap.appendChild(d);
+      dots.push(d);
+
+      var t = document.createElement("button");
+      t.type = "button";
+      t.className = "ggbo-carousel-thumb" + (slideIdx === 0 ? " is-active" : "");
+      var ti = document.createElement("img");
+      ti.src = thumbSpecs[slideIdx].src;
+      ti.alt = thumbSpecs[slideIdx].label;
+      var ts = document.createElement("span");
+      ts.textContent = thumbSpecs[slideIdx].label;
+      t.appendChild(ti);
+      t.appendChild(ts);
+      t.addEventListener("click", function () { goTo(slideIdx); });
+      thumbsWrap.appendChild(t);
+      thumbs.push(t);
+    })(k);
+  }
+
+  frame.appendChild(dotsWrap);
+  if (frame.parentNode) {
+    frame.parentNode.insertBefore(thumbsWrap, frame.nextSibling);
+  }
+
+  prevBtn.addEventListener("click", function () { goTo(idx - 1); });
+  nextBtn.addEventListener("click", function () { goTo(idx + 1); });
+
+  var startX = 0;
+  var deltaX = 0;
+  frame.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 1) {
+      startX = e.touches[0].clientX;
+      deltaX = 0;
+    }
+  }, { passive: true });
+  frame.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches.length === 1) {
+      deltaX = e.touches[0].clientX - startX;
+    }
+  }, { passive: true });
+  frame.addEventListener("touchend", function () {
+    if (Math.abs(deltaX) > 40) {
+      goTo(deltaX < 0 ? idx + 1 : idx - 1);
+    }
+    deltaX = 0;
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initBottleCarousel);
+} else {
+  initBottleCarousel();
+}
