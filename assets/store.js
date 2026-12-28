@@ -11,7 +11,7 @@
     const FORMELLE_FORM_ID = "d88cb832-d32e-4ba8-b1d9-818c3bce747a";
     const GENERIC_FORMELLE_URL = "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a";
     const FORMELLE_FORM_URL = GENERIC_FORMELLE_URL;
-    const YOUTUBE_URL = "https://www.youtube.com/@hagglegoods";
+    const YOUTUBE_URL = "https://www.youtube.com/@goldenglowoils";
 
     const PRODUCT = window.GGBO_PRODUCT;
     const FORMELLE_INQUIRY_URL = (() => {
@@ -608,7 +608,7 @@
   const OLD_LABEL = "General Contact Form";
   const NEW_LABEL = "Contact Us";
   function rewriteFormelleLinks() { if (window.GGBO_PRODUCT && typeof window.GGBO_PRODUCT.inquiryUrl === "string") { window.GGBO_PRODUCT.inquiryUrl = window.GGBO_PRODUCT.inquiryUrl.split(OLD_FORM_ID).join(NEW_FORM_ID).split("goldenglow.hagglegoods.store").join("goldenglowbodyoils.store"); } document.querySelectorAll("#cartDrawer .drawer-close, .drawer-close").forEach((btn) => { if (btn && btn.textContent.trim() !== "\u00D7") btn.textContent = "\u00D7"; });
-    document.querySelectorAll('a[href*="formelle.appyss.store"]').forEach((a) => {
+    document.querySelectorAll('a[href*="@hagglegoods"], a[href*="youtube.com/@hagglegoods"]').forEach((a) => { a.setAttribute("href", "https://www.youtube.com/@goldenglowoils"); }); document.querySelectorAll('a[href*="formelle.appyss.store"]').forEach((a) => {
       const href = a.getAttribute("href");
       if (href && (href.includes(OLD_FORM_ID) || href.includes("goldenglow.hagglegoods.store"))) a.setAttribute("href", href.split(OLD_FORM_ID).join(NEW_FORM_ID).split("goldenglow.hagglegoods.store").join("goldenglowbodyoils.store"));
     });
