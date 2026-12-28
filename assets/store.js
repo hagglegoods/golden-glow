@@ -654,16 +654,16 @@ function initBottleCarousel() {
   var bulkSrc = "../../../assets/templates/bottles-bulk-blank.jpg";
 
   var smallLabels = [
-    { left: "17.48%", top: "63.0%", width: "10.2%", size: "10 ml. Roll-on" },
-    { left: "35.25%", top: "66.5%", width: "13.6%", size: "15 ml." },
-    { left: "56.40%", top: "62.5%", width: "16.4%", size: "1 oz." },
-    { left: "79.35%", top: "62.5%", width: "16.4%", size: "1 oz. Spray" }
+    { left: "17.48%", top: "63.0%", width: "10.6%", size: "10 ml. Roll-on", idx: 0 },
+    { left: "35.25%", top: "66.5%", width: "13.8%", size: "15 ml.", idx: 1 },
+    { left: "56.40%", top: "62.5%", width: "16.6%", size: "1 oz.", idx: 2 },
+    { left: "79.35%", top: "62.5%", width: "16.6%", size: "1 oz. Spray", idx: 3 }
   ];
 
   var bulkLabels = [
-    { left: "23.93%", top: "66.0%", width: "15.0%", size: "4 oz. Bottle" },
-    { left: "47.90%", top: "61.5%", width: "17.8%", size: "8 oz. Bottle" },
-    { left: "75.05%", top: "56.5%", width: "21.2%", size: "16 oz. Bottle" }
+    { left: "23.93%", top: "66.0%", width: "15.4%", size: "4 oz. Bottle", idx: 4 },
+    { left: "47.90%", top: "61.5%", width: "18.2%", size: "8 oz. Bottle", idx: 5 },
+    { left: "75.05%", top: "56.5%", width: "21.6%", size: "16 oz. Bottle", idx: 6 }
   ];
 
   function buildLabel(cfg) {
@@ -673,28 +673,7 @@ function initBottleCarousel() {
     lbl.style.top = cfg.top;
     lbl.style.width = cfg.width;
 
-    var l1 = document.createElement("span");
-    l1.className = "ggbo-lbl-brand";
-    l1.textContent = "golden glow body oils";
-
-    var l2 = document.createElement("span");
-    l2.className = "ggbo-lbl-name";
-    l2.style.fontSize = "clamp(4px, " + nameSizeCqw + ", 14px)";
-    l2.textContent = cleanName;
-
-    var l3 = document.createElement("span");
-    l3.className = "ggbo-lbl-cat";
-    l3.textContent = catLabel;
-
-    var l4 = document.createElement("span");
-    l4.className = "ggbo-lbl-size";
-    l4.textContent = cfg.size;
-
-    lbl.appendChild(l1);
-    lbl.appendChild(l2);
-    lbl.appendChild(l3);
-    lbl.appendChild(l4);
-    return lbl;
+    var ns = "http://www.w3.org/2000/svg"; function el(tag, attrs, text) { var n = document.createElementNS(ns, tag); if (attrs) { for (var k in attrs) { if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]); } } if (text !== undefined) n.textContent = text; return n; } function wrapName(str) { var words = str.split(/\s+/); if (str.length <= 13 || words.length <= 1) return [str]; if (str.length <= 28) { var bestIdx = 1, bestDiff = 999, acc = 0; for (var i = 0; i < words.length - 1; i++) { acc += words[i].length + (i > 0 ? 1 : 0); var diff = Math.abs(acc - (str.length - acc - 1)); if (diff < bestDiff) { bestDiff = diff; bestIdx = i + 1; } } return [words.slice(0, bestIdx).join(" "), words.slice(bestIdx).join(" ")]; } var lines = [], cur = "", maxLen = Math.ceil(str.length / 3) + 2; for (var j = 0; j < words.length; j++) { var w = words[j]; var test = cur ? cur + " " + w : w; if (test.length > maxLen && cur && lines.length < 2) { lines.push(cur); cur = w; } else { cur = test; } } if (cur) lines.push(cur); return lines; } var nameLines = wrapName(cleanName); var maxLineLen = 0; for (var m = 0; m < nameLines.length; m++) { if (nameLines[m].length > maxLineLen) maxLineLen = nameLines[m].length; } var nameFontSize = nameLines.length === 1 ? (maxLineLen <= 9 ? 25 : maxLineLen <= 12 ? 22 : 19) : (nameLines.length === 2 ? (maxLineLen <= 11 ? 21 : maxLineLen <= 15 ? 18 : 16) : 16); var lh = Math.round(nameFontSize * 1.15); var firstY = 100 - ((nameLines.length - 1) * lh) / 2 - 4; var subY = firstY + (nameLines.length - 1) * lh + (nameLines.length === 1 ? 22 : 20); var topId = "ggbo-arc-top-" + cfg.idx; var botId = "ggbo-arc-bot-" + cfg.idx; var svg = el("svg", { viewBox: "0 0 200 200", xmlns: ns, "aria-hidden": "true" }); svg.style.width = "100%"; svg.style.height = "auto"; svg.style.display = "block"; var defs = el("defs"); defs.appendChild(el("path", { id: topId, d: "M 28,100 A 72,72 0 0,1 172,100" })); defs.appendChild(el("path", { id: botId, d: "M 26,100 A 74,74 0 0,0 174,100" })); svg.appendChild(defs); svg.appendChild(el("circle", { cx: "100", cy: "100", r: "98", fill: "#FFFFFF" })); svg.appendChild(el("circle", { cx: "100", cy: "100", r: "91", fill: "none", stroke: "#B88E3C", "stroke-width": "2.2" })); var topTxt = el("text", { fill: "#231910", "font-size": "12.5", "font-family": "Georgia, 'Times New Roman', serif", "letter-spacing": "0.35" }); topTxt.appendChild(el("textPath", { href: "#" + topId, startOffset: "50%", "text-anchor": "middle" }, "golden glow body oils")); svg.appendChild(topTxt); for (var li = 0; li < nameLines.length; li++) { svg.appendChild(el("text", { x: "100", y: String(firstY + li * lh), fill: "#231910", "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif", "font-size": String(nameFontSize), "font-weight": "700", "text-anchor": "middle" }, nameLines[li])); } svg.appendChild(el("text", { x: "100", y: String(subY), fill: "#2B2016", "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif", "font-size": "13", "text-anchor": "middle" }, catLabel)); var botTxt = el("text", { fill: "#231910", "font-size": "12.5", "font-family": "Georgia, 'Times New Roman', serif", "letter-spacing": "0.3" }); botTxt.appendChild(el("textPath", { href: "#" + botId, startOffset: "50%", "text-anchor": "middle" }, cfg.size)); svg.appendChild(botTxt); lbl.appendChild(svg); return lbl;
   }
 
   function buildMockupSlide(src, altText, labels) {
