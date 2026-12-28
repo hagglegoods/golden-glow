@@ -1,1 +1,1012 @@
-<!-- init -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>golden glow body oils — Owner Admin Dashboard</title>
+  <link rel="icon" type="image/png" href="../assets/golden-glow-logo.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#C8922E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="golden glow" />
+  <style>
+    :root {
+      --bg: #FBF6EC;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --muted: #665E52;
+      --gold: #C8922E;
+      --gold-dark: #A67620;
+      --gold-soft: #F6ECD7;
+      --border: #E9E2D5;
+      --ok: #1E7B4F;
+      --danger: #B42318;
+      --shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 34px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid #E5CE9E;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 20px;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-self: start;
+      position: sticky;
+      top: 74px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .nav-btn:hover { background: var(--surface); color: var(--ink); }
+    .nav-btn.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--gold);
+      box-shadow: 0 2px 10px rgba(200, 146, 46, 0.12);
+    }
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin: 0 0 8px; letter-spacing: -0.02em; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+    .btn-dark { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .btn-danger { color: var(--danger); border-color: #F2C7C4; background: #FEF6F5; }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 146, 46, 0.16);
+    }
+    .search-input { flex: 1 1 240px; min-width: 200px; }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.is-active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .variant-row {
+      display: grid;
+      grid-template-columns: 1fr 92px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .link-card:hover { border-color: var(--gold); background: var(--surface); }
+    .link-card strong { font-size: 15px; }
+    .link-card span { font-size: 12px; color: var(--muted); word-break: break-all; }
+    .notice {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #E5CE9E;
+      color: #5C4212;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .status-ok { color: var(--ok); }
+    .status-err { color: var(--danger); }
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    .install-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(17, 17, 17, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .install-backdrop.is-open { display: flex; }
+    .install-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(17, 17, 17, 0.22);
+    }
+    .install-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .install-head h3 { margin: 0; font-size: 18px; }
+    .install-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .install-close:hover { border-color: var(--gold); }
+    .install-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .install-list li { margin-bottom: 8px; }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; flex-wrap: wrap; position: static; }
+      .nav-btn { width: auto; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid, .variant-grid, .link-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <img src="../assets/golden-glow-logo.png" alt="golden glow body oils logo" onerror="this.style.display='none'" />
+      <span>golden glow body oils</span>
+      <span class="brand-badge">Owner Admin</span>
+    </a>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="btnExportTop">Download catalog.json</button>
+      <a class="btn btn-dark" href="https://goldenglowbodyoils.store/" target="_blank" rel="noopener noreferrer">View Storefront</a>
+      <button type="button" class="btn btn-primary" id="btnInstallApp">Install App</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Admin sections">
+      <button type="button" class="nav-btn is-active" data-tab="products">Products</button>
+      <button type="button" class="nav-btn" data-tab="editor">Add / Edit Product</button>
+      <button type="button" class="nav-btn" data-tab="links">Quick Links</button>
+      <button type="button" class="nav-btn" data-tab="settings">Settings</button>
+    </aside>
+
+    <main>
+      <div class="kpi-grid" aria-label="Catalog counts">
+        <div class="kpi"><div class="kpi-label">Total Fragrances</div><div class="kpi-val" id="kpiTotal">—</div></div>
+        <div class="kpi"><div class="kpi-label">Men</div><div class="kpi-val" id="kpiMen">—</div></div>
+        <div class="kpi"><div class="kpi-label">Women</div><div class="kpi-val" id="kpiWomen">—</div></div>
+        <div class="kpi"><div class="kpi-label">Unisex</div><div class="kpi-val" id="kpiUnisex">—</div></div>
+      </div>
+
+      <!-- Products Panel -->
+      <section class="panel is-active" id="tab-products">
+        <div class="card">
+          <h1>Catalog Directory</h1>
+          <p class="sub" id="catalogSource">Loading <code>../catalog.json</code>...</p>
+          <div class="toolbar">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search fragrances, families, or slugs..." />
+            <div class="pill-row" id="catPills">
+              <button type="button" class="pill is-active" data-cat="All">All</button>
+              <button type="button" class="pill" data-cat="Men">Men</button>
+              <button type="button" class="pill" data-cat="Women">Women</button>
+              <button type="button" class="pill" data-cat="Unisex">Unisex</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Family</th>
+                  <th>Default Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTbody"></tbody>
+            </table>
+          </div>
+          <div class="toolbar" style="margin-top:14px;margin-bottom:0;">
+            <span class="sub" id="showingLabel" style="margin:0;">Showing 0 items</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn" id="btnPrevPage">Prev</button>
+              <button type="button" class="btn" id="btnNextPage">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add / Edit Product Panel -->
+      <section class="panel" id="tab-editor">
+        <div class="card">
+          <h1 id="editorHeading">Add / Edit Product</h1>
+          <p class="sub">Save changes into the working catalog, export <code>catalog.json</code>, or publish directly to GitHub with your browser-only token.</p>
+          <form id="productForm">
+            <input type="hidden" id="editingIndex" value="-1" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">Product Name *</label>
+                <input type="text" id="fName" required placeholder="e.g. Kilian Paris Princess (Unisex)" />
+              </div>
+              <div class="field">
+                <label for="fSlug">Slug (auto-generated if blank)</label>
+                <input type="text" id="fSlug" placeholder="kilian-paris-princess-unisex" />
+              </div>
+              <div class="field">
+                <label for="fCategory">Category *</label>
+                <select id="fCategory">
+                  <option value="Men">Men</option>
+                  <option value="Women">Women</option>
+                  <option value="Unisex" selected>Unisex</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fFamily">Fragrance Family</label>
+                <input type="text" id="fFamily" placeholder="e.g. Gourmand, Amber Woody, Fresh" />
+              </div>
+              <div class="field full">
+                <label for="fImage">Image URL</label>
+                <input type="text" id="fImage" placeholder="assets/products/example-lineup.jpg" />
+              </div>
+              <div class="field">
+                <label for="fTop">Top Notes (comma-separated)</label>
+                <input type="text" id="fTop" placeholder="Ginger" />
+              </div>
+              <div class="field">
+                <label for="fHeart">Heart Notes (comma-separated)</label>
+                <input type="text" id="fHeart" placeholder="Green Tea, Matcha Tea" />
+              </div>
+              <div class="field full">
+                <label for="fBase">Base Notes (comma-separated)</label>
+                <input type="text" id="fBase" placeholder="Marshmallow" />
+              </div>
+              <div class="field full">
+                <label>8 Standard Variants &amp; Prices (USD)</label>
+                <div class="variant-grid" id="variantGrid"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              <button type="submit" class="btn btn-primary">Save to Working Catalog</button>
+              <button type="button" class="btn" id="btnResetForm">Clear Form</button>
+              <button type="button" class="btn" id="btnCopyJson">Copy Product JSON</button>
+              <button type="button" class="btn btn-dark" id="btnPublishGitHub">Publish catalog.json to GitHub</button>
+            </div>
+            <div class="status-msg" id="editorStatus"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Quick Links Panel -->
+      <section class="panel" id="tab-links">
+        <div class="card">
+          <h1>Quick Links</h1>
+          <p class="sub">Direct owner shortcuts for golden glow body oils.</p>
+          <div class="link-grid">
+            <a class="link-card" href="https://goldenglowbodyoils.store/" target="_blank" rel="noopener noreferrer">
+              <strong>Live Storefront</strong>
+              <span>https://goldenglowbodyoils.store/</span>
+            </a>
+            <a class="link-card" href="https://goldenglowbodyoils.store/community/" target="_blank" rel="noopener noreferrer">
+              <strong>Community Forum</strong>
+              <span>https://goldenglowbodyoils.store/community/</span>
+            </a>
+            <a class="link-card" href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a" target="_blank" rel="noopener noreferrer">
+              <strong>Formelle Contact Form</strong>
+              <span>https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a</span>
+            </a>
+            <a class="link-card" href="https://github.com/hagglegoods/golden-glow" target="_blank" rel="noopener noreferrer">
+              <strong>GitHub Repository</strong>
+              <span>https://github.com/hagglegoods/golden-glow</span>
+            </a>
+            <a class="link-card" href="https://www.paypal.com/businessmanage/account/aboutBusiness" target="_blank" rel="noopener noreferrer">
+              <strong>PayPal Business</strong>
+              <span>Manage payments, orders, and payouts</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Panel -->
+      <section class="panel" id="tab-settings">
+        <div class="card">
+          <h1>Settings &amp; GitHub Publishing</h1>
+          <div class="notice">
+            Your Fine-Grained GitHub Token is stored <strong>only in your browser</strong> (never hardcoded, never sent anywhere except GitHub's official REST API when you click Publish).
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sRepo">GitHub Repository</label>
+              <input type="text" id="sRepo" value="hagglegoods/golden-glow" />
+            </div>
+            <div class="field">
+              <label for="sBranch">Branch</label>
+              <input type="text" id="sBranch" value="main" />
+            </div>
+            <div class="field full">
+              <label for="sToken">Fine-Grained GitHub Token (browser-only)</label>
+              <input type="password" id="sToken" placeholder="github_pat_..." autocomplete="off" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="btnSaveSettings">Save in Browser</button>
+            <button type="button" class="btn btn-danger" id="btnClearToken">Clear Saved Token</button>
+            <button type="button" class="btn" id="btnExportSettings">Download catalog.json</button>
+            <button type="button" class="btn" id="btnDlManifest">Download manifest.json</button>
+            <button type="button" class="btn" id="btnDlSw">Download sw.js</button>
+          </div>
+          <div class="status-msg" id="settingsStatus"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="install-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="install-modal">
+      <div class="install-head">
+        <h3 id="installTitle">Install golden glow body oils Admin</h3>
+        <button type="button" class="install-close" id="btnInstallClose" aria-label="Close">&times;</button>
+      </div>
+      <p class="sub" style="margin-bottom:8px;">Add this dashboard to your home screen or desktop for one-tap access:</p>
+      <ul class="install-list">
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Android (Chrome):</strong> Tap the <strong>&vellip; menu</strong> &rarr; <strong>Install app</strong> (or Add to Home screen).</li>
+        <li><strong>Desktop (Chrome / Edge):</strong> Open the <strong>&vellip; menu</strong> &rarr; <strong>Cast, save, and share</strong> &rarr; <strong>Install page as app</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>&copy; Powered by golden glow body oils.</footer>
+
+  <script>
+    (function () {
+      const STANDARD_VARIANTS = [
+        { id: "10ml-rollon", label: "10 ml. Roll-on Bottle", price: 4.99 },
+        { id: "15ml-bottle", label: "15 ml. Bottle", price: 7.99 },
+        { id: "1oz-rollon", label: "1 oz. Roll-on Bottle", price: 12.00 },
+        { id: "1oz-bottle", label: "1 oz. Bottle", price: 12.00 },
+        { id: "1oz-spray", label: "1 oz. Spray Bottle", price: 12.00 },
+        { id: "4oz-bottle", label: "4 oz. Bottle", price: 27.99 },
+        { id: "8oz-bottle", label: "8 oz. Bottle", price: 39.99 },
+        { id: "16oz-bottle", label: "16 oz. Bottle", price: 49.99 }
+      ];
+
+      const FALLBACK_CATALOG = [
+        { name: "Kilian Paris Princess (Unisex)", category: "Unisex", slug: "kilian-paris-princess-unisex", family: "Gourmand", imageUrl: "../assets/products/kilian-paris-princess-lineup.jpg", defaultSize: "10 ml. Roll-on Bottle", defaultPrice: 4.99, notes: { top: ["Ginger"], heart: ["Green Tea", "Matcha Tea"], base: ["Marshmallow"] } },
+        { name: "Mind Games Kingside (Unisex)", category: "Unisex", slug: "mind-games-kingside-unisex", family: "Amber Woody", imageUrl: "../assets/products/mind-games-kingside-lineup.jpg", defaultSize: "10 ml. Roll-on Bottle", defaultPrice: 4.99, notes: { top: ["Creamy Pistachio", "Cardamom", "Grapefruit Zest"], heart: ["Hazelnut Flower", "Amber Rum", "Peony Petals"], base: ["Tonka Bean", "Almond Milk", "Peru Balsam"] } },
+        { name: "Parfums de Marly Oajan (Unisex)", category: "Unisex", slug: "parfums-de-marly-oajan-unisex", family: "Amber Spicy", imageUrl: "../assets/products/parfums-de-marly-oajan-lineup.jpg", defaultSize: "10 ml. Roll-on Bottle", defaultPrice: 4.99, notes: { top: ["Honey", "Cinnamon", "Osmanthus"], heart: ["Benzoin", "Labdanum", "Ambergris", "Artemisia"], base: ["Vanilla", "Tonka Bean", "Patchouli", "Musk"] } }
+      ];
+
+      const TOKEN_KEY = "ggbo_admin_gh_pat";
+      const REPO_KEY = "ggbo_admin_gh_repo";
+      const BRANCH_KEY = "ggbo_admin_gh_branch";
+      const PAGE_SIZE = 25;
+
+      let catalog = [];
+      let rawCatalogMeta = null;
+      let activeCat = "All";
+      let page = 1;
+
+      function slugify(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderVariantInputs(variants) {
+        const list = Array.isArray(variants) && variants.length === 8 ? variants : STANDARD_VARIANTS;
+        const grid = document.getElementById("variantGrid");
+        grid.innerHTML = list.map(function (v, idx) {
+          return (
+            '<div class="variant-row">' +
+            '<input type="text" data-vlabel="' + idx + '" value="' + escapeHtml(v.label) + '" />' +
+            '<input type="number" step="0.01" min="0" data-vprice="' + idx + '" value="' + Number(v.price).toFixed(2) + '" />' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function readVariantInputs() {
+        return STANDARD_VARIANTS.map(function (base, idx) {
+          const labelEl = document.querySelector('[data-vlabel="' + idx + '"]');
+          const priceEl = document.querySelector('[data-vprice="' + idx + '"]');
+          return {
+            id: base.id,
+            label: labelEl ? labelEl.value.trim() : base.label,
+            price: priceEl ? Math.max(0, Number(priceEl.value) || 0) : base.price
+          };
+        });
+      }
+
+      function updateKPIs() {
+        const total = catalog.length;
+        const men = catalog.filter(function (p) { return p.category === "Men"; }).length;
+        const women = catalog.filter(function (p) { return p.category === "Women"; }).length;
+        const unisex = catalog.filter(function (p) { return p.category === "Unisex"; }).length;
+        document.getElementById("kpiTotal").textContent = total.toLocaleString();
+        document.getElementById("kpiMen").textContent = men.toLocaleString();
+        document.getElementById("kpiWomen").textContent = women.toLocaleString();
+        document.getElementById("kpiUnisex").textContent = unisex.toLocaleString();
+      }
+
+      function getFiltered() {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        return catalog.filter(function (item) {
+          if (activeCat !== "All" && item.category !== activeCat) return false;
+          if (!q) return true;
+          const hay = [item.name, item.family, item.slug, item.category].join(" ").toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+      }
+
+      function renderTable() {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (page > totalPages) page = totalPages;
+        const start = (page - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+
+        const tbody = document.getElementById("productTbody");
+        if (!slice.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#665E52;padding:24px;">No matching fragrances found.</td></tr>';
+        } else {
+          tbody.innerHTML = slice.map(function (item) {
+            const realIdx = catalog.indexOf(item);
+            const img = item.imageUrl || "../assets/golden-glow-logo.png";
+            const price = item.defaultPrice != null ? "$" + Number(item.defaultPrice).toFixed(2) : "$4.99";
+            return (
+              "<tr>" +
+              '<td><img class="thumb" src="' + escapeHtml(img) + '" alt="" onerror="this.style.visibility=\'hidden\'" /></td>' +
+              "<td><strong>" + escapeHtml(item.name) + '</strong><div style="font-size:11px;color:#665E52;">' + escapeHtml(item.slug || "") + "</div></td>" +
+              '<td><span class="tag">' + escapeHtml(item.category || "Unisex") + "</span></td>" +
+              "<td>" + escapeHtml(item.family || "—") + "</td>" +
+              "<td>" + escapeHtml(price) + "</td>" +
+              '<td><button type="button" class="btn" data-edit="' + realIdx + '">Edit</button></td>' +
+              "</tr>"
+            );
+          }).join("");
+        }
+
+        document.getElementById("showingLabel").textContent =
+          "Showing " + (filtered.length ? start + 1 : 0) + "–" + Math.min(filtered.length, start + PAGE_SIZE) + " of " + filtered.length + " (page " + page + "/" + totalPages + ")";
+        document.getElementById("btnPrevPage").disabled = page <= 1;
+        document.getElementById("btnNextPage").disabled = page >= totalPages;
+      }
+
+      function normalizeItem(raw) {
+        return {
+          name: raw.name || raw.n || "",
+          category: raw.category || raw.c || "Unisex",
+          slug: raw.slug || raw.s || slugify(raw.name || raw.n),
+          family: raw.family || raw.fam || "",
+          imageUrl: raw.imageUrl || raw.img || "../assets/golden-glow-logo.png",
+          defaultSize: raw.defaultSize || "10 ml. Roll-on Bottle",
+          defaultPrice: raw.defaultPrice != null ? Number(raw.defaultPrice) : 4.99,
+          notes: raw.notes || { top: [], heart: [], base: [] },
+          variants: Array.isArray(raw.variants) && raw.variants.length ? raw.variants : STANDARD_VARIANTS.slice()
+        };
+      }
+
+      async function loadCatalog() {
+        const srcEl = document.getElementById("catalogSource");
+        try {
+          const res = await fetch("../catalog.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            catalog = data.map(normalizeItem);
+          } else if (data && Array.isArray(data.products)) {
+            rawCatalogMeta = data;
+            catalog = data.products.map(normalizeItem);
+          } else {
+            throw new Error("Unsupported catalog format");
+          }
+          srcEl.innerHTML = "Loaded live <code>../catalog.json</code> (" + catalog.length.toLocaleString() + " fragrances).";
+        } catch (_err) {
+          catalog = FALLBACK_CATALOG.map(normalizeItem);
+          srcEl.textContent = "Standalone preview mode — showing 3 sample New Arrivals (deploy at admin/index.html to load live ../catalog.json).";
+        }
+        updateKPIs();
+        renderTable();
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-tab") === name);
+        });
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.toggle("is-active", p.id === "tab-" + name);
+        });
+      }
+
+      function setStatus(elId, msg, isErr) {
+        const el = document.getElementById(elId);
+        el.textContent = msg;
+        el.className = "status-msg " + (isErr ? "status-err" : "status-ok");
+      }
+
+      function buildCatalogExport() {
+        if (rawCatalogMeta && Array.isArray(rawCatalogMeta.products)) {
+          return JSON.stringify(Object.assign({}, rawCatalogMeta, { products: catalog }), null, 2);
+        }
+        return JSON.stringify(catalog, null, 2);
+      }
+
+      function downloadCatalog() {
+        const blob = new Blob([buildCatalogExport()], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "catalog.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function readFormProduct() {
+        const name = document.getElementById("fName").value.trim();
+        const cat = document.getElementById("fCategory").value;
+        const slug = document.getElementById("fSlug").value.trim() || slugify(name);
+        const split = function (id) {
+          return document.getElementById(id).value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        };
+        const variants = readVariantInputs();
+        return {
+          name: name,
+          category: cat,
+          slug: slug,
+          family: document.getElementById("fFamily").value.trim(),
+          path: "sites/" + cat.toLowerCase() + "/" + slug + "/",
+          imageUrl: document.getElementById("fImage").value.trim() || "assets/golden-glow-logo.png",
+          defaultSize: variants[0].label,
+          defaultPrice: variants[0].price,
+          notes: { top: split("fTop"), heart: split("fHeart"), base: split("fBase") },
+          variants: variants
+        };
+      }
+
+      function resetForm() {
+        document.getElementById("editingIndex").value = "-1";
+        document.getElementById("editorHeading").textContent = "Add / Edit Product";
+        document.getElementById("productForm").reset();
+        renderVariantInputs(STANDARD_VARIANTS);
+        setStatus("editorStatus", "", false);
+      }
+
+      async function publishToGitHub() {
+        const token = localStorage.getItem(TOKEN_KEY) || "";
+        const repo = (document.getElementById("sRepo").value || localStorage.getItem(REPO_KEY) || "hagglegoods/golden-glow").trim();
+        const branch = (document.getElementById("sBranch").value || localStorage.getItem(BRANCH_KEY) || "main").trim();
+        if (!token) {
+          setStatus("editorStatus", "Add a Fine-Grained GitHub Token in Settings first (stored only in your browser).", true);
+          return;
+        }
+        setStatus("editorStatus", "Publishing catalog.json to GitHub...", false);
+        try {
+          const apiUrl = "https://api.github.com/repos/" + repo + "/contents/catalog.json";
+          const headers = {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          };
+          const getRes = await fetch(apiUrl + "?ref=" + encodeURIComponent(branch), { headers: headers });
+          const existing = getRes.ok ? await getRes.json() : null;
+          const payload = {
+            message: "Update catalog.json via Owner Admin Dashboard",
+            content: btoa(unescape(encodeURIComponent(buildCatalogExport()))),
+            branch: branch
+          };
+          if (existing && existing.sha) payload.sha = existing.sha;
+          const putRes = await fetch(apiUrl, { method: "PUT", headers: headers, body: JSON.stringify(payload) });
+          if (!putRes.ok) throw new Error("GitHub API HTTP " + putRes.status);
+          const result = await putRes.json();
+          const sha = result && result.commit && result.commit.sha ? result.commit.sha.slice(0, 7) : "ok";
+          setStatus("editorStatus", "Published catalog.json to " + repo + "@" + branch + " (" + sha + ").", false);
+        } catch (err) {
+          setStatus("editorStatus", "Publish failed: " + err.message, true);
+        }
+      }
+
+      // Wire events
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-tab")); });
+      });
+      document.querySelectorAll("#catPills .pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          document.querySelectorAll("#catPills .pill").forEach(function (p) { p.classList.remove("is-active"); });
+          pill.classList.add("is-active");
+          activeCat = pill.getAttribute("data-cat");
+          page = 1;
+          renderTable();
+        });
+      });
+      document.getElementById("searchInput").addEventListener("input", function () { page = 1; renderTable(); });
+      document.getElementById("btnPrevPage").addEventListener("click", function () { if (page > 1) { page--; renderTable(); } });
+      document.getElementById("btnNextPage").addEventListener("click", function () { page++; renderTable(); });
+      document.getElementById("btnExportTop").addEventListener("click", downloadCatalog);
+      document.getElementById("btnExportSettings").addEventListener("click", downloadCatalog);
+      document.getElementById("btnResetForm").addEventListener("click", resetForm);
+      document.getElementById("btnPublishGitHub").addEventListener("click", publishToGitHub);
+
+      document.getElementById("productTbody").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-edit]");
+        if (!btn) return;
+        const idx = Number(btn.getAttribute("data-edit"));
+        const item = catalog[idx];
+        if (!item) return;
+        document.getElementById("editingIndex").value = String(idx);
+        document.getElementById("editorHeading").textContent = "Edit Product: " + item.name;
+        document.getElementById("fName").value = item.name || "";
+        document.getElementById("fSlug").value = item.slug || "";
+        document.getElementById("fCategory").value = item.category || "Unisex";
+        document.getElementById("fFamily").value = item.family || "";
+        document.getElementById("fImage").value = item.imageUrl || "";
+        const n = item.notes || {};
+        document.getElementById("fTop").value = Array.isArray(n.top) ? n.top.join(", ") : "";
+        document.getElementById("fHeart").value = Array.isArray(n.heart) ? n.heart.join(", ") : "";
+        document.getElementById("fBase").value = Array.isArray(n.base) ? n.base.join(", ") : "";
+        renderVariantInputs(item.variants);
+        switchTab("editor");
+      });
+
+      document.getElementById("productForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const product = readFormProduct();
+        const idx = Number(document.getElementById("editingIndex").value);
+        if (idx >= 0 && idx < catalog.length) {
+          catalog[idx] = product;
+          setStatus("editorStatus", "Updated \"" + product.name + "\" in working catalog.", false);
+        } else {
+          catalog.unshift(product);
+          setStatus("editorStatus", "Added \"" + product.name + "\" to working catalog.", false);
+        }
+        updateKPIs();
+        renderTable();
+      });
+
+      document.getElementById("btnCopyJson").addEventListener("click", async function () {
+        const txt = JSON.stringify(readFormProduct(), null, 2);
+        try {
+          await navigator.clipboard.writeText(txt);
+          setStatus("editorStatus", "Product JSON copied to clipboard.", false);
+        } catch (_err) {
+          setStatus("editorStatus", "Clipboard blocked — download catalog.json instead.", true);
+        }
+      });
+
+      document.getElementById("btnSaveSettings").addEventListener("click", function () {
+        const repo = document.getElementById("sRepo").value.trim() || "hagglegoods/golden-glow";
+        const branch = document.getElementById("sBranch").value.trim() || "main";
+        const tok = document.getElementById("sToken").value.trim();
+        localStorage.setItem(REPO_KEY, repo);
+        localStorage.setItem(BRANCH_KEY, branch);
+        if (tok) localStorage.setItem(TOKEN_KEY, tok);
+        setStatus("settingsStatus", "Saved in browser storage only.", false);
+      });
+
+      document.getElementById("btnClearToken").addEventListener("click", function () {
+        localStorage.removeItem(TOKEN_KEY);
+        document.getElementById("sToken").value = "";
+        setStatus("settingsStatus", "Saved token cleared from browser.", false);
+      });
+
+
+      // Install App (PWA beforeinstallprompt + Add to Home Screen modal fallback)
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById("btnInstallApp");
+      const installModal = document.getElementById("installModal");
+      const installClose = document.getElementById("btnInstallClose");
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+      function isRunningStandalone() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      }
+      if (isRunningStandalone() && installBtn) {
+        installBtn.style.display = "none";
+      }
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+      }
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.style.display = "none";
+      });
+
+      function downloadTextFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      const MANIFEST_JSON = JSON.stringify({
+        name: "golden glow body oils",
+        short_name: "golden glow",
+        description: "Designer-inspired body oils and fragrance directory by golden glow body oils.",
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        orientation: "portrait-primary",
+        background_color: "#FBF6EC",
+        theme_color: "#C8922E",
+        icons: [
+          { src: "assets/golden-glow-logo.png", sizes: "246x256", type: "image/png", purpose: "any" },
+          { src: "assets/golden-glow-logo.png", sizes: "246x256", type: "image/png", purpose: "maskable" }
+        ]
+      }, null, 2);
+      const SW_JS = [
+        "/* Minimal service worker for golden glow body oils PWA installability */",
+        "self.addEventListener('install', function () { self.skipWaiting(); });",
+        "self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });",
+        "self.addEventListener('fetch', function (event) { if (event.request.method !== 'GET') return; event.respondWith(fetch(event.request)); });"
+      ].join("\n") + "\n";
+      const dlManifestBtn = document.getElementById("btnDlManifest");
+      const dlSwBtn = document.getElementById("btnDlSw");
+      if (dlManifestBtn) dlManifestBtn.addEventListener("click", function () { downloadTextFile("manifest.json", MANIFEST_JSON, "application/manifest+json"); });
+      if (dlSwBtn) dlSwBtn.addEventListener("click", function () { downloadTextFile("sw.js", SW_JS, "text/javascript"); });
+      function openInstallModal() { installModal.classList.add("is-open"); }
+      function closeInstallModal() { installModal.classList.remove("is-open"); }
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async function () {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch (_e) {}
+            deferredInstallPrompt = null;
+          } else {
+            openInstallModal();
+          }
+        });
+      }
+      if (installClose) installClose.addEventListener("click", closeInstallModal);
+      if (installModal) {
+        installModal.addEventListener("click", function (e) {
+          if (e.target === installModal) closeInstallModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && installModal && installModal.classList.contains("is-open")) {
+          closeInstallModal();
+        }
+      });
+
+      // Init
+      document.getElementById("sRepo").value = localStorage.getItem(REPO_KEY) || "hagglegoods/golden-glow";
+      document.getElementById("sBranch").value = localStorage.getItem(BRANCH_KEY) || "main";
+      if (localStorage.getItem(TOKEN_KEY)) document.getElementById("sToken").value = localStorage.getItem(TOKEN_KEY);
+      renderVariantInputs(STANDARD_VARIANTS);
+      loadCatalog();
+    })();
+  </script>
+</body>
+</html>
