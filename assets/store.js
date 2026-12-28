@@ -349,7 +349,7 @@
       const container = document.getElementById("cartItemsContainer");
       let totalCents = 0;
       if (!cart.length) {
-        container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">Your cart is empty. Pick a scent &amp; size to get started.</p>`;
+        container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">Your cart is empty. Pick a scent &amp; size to get started.</p>`; ggboSetSdkStatus("");
       } else {
         container.innerHTML = cart.map((item, idx) => {
           const unitCents = ggboToCents(item.price);
@@ -607,10 +607,10 @@
   const NEW_FORM_ID = "d88cb832-d32e-4ba8-b1d9-818c3bce747a";
   const OLD_LABEL = "General Contact Form";
   const NEW_LABEL = "Contact Us";
-  function rewriteFormelleLinks() {
+  function rewriteFormelleLinks() { if (window.GGBO_PRODUCT && typeof window.GGBO_PRODUCT.inquiryUrl === "string") { window.GGBO_PRODUCT.inquiryUrl = window.GGBO_PRODUCT.inquiryUrl.split(OLD_FORM_ID).join(NEW_FORM_ID).split("goldenglow.hagglegoods.store").join("goldenglowbodyoils.store"); } document.querySelectorAll("#cartDrawer .drawer-close, .drawer-close").forEach((btn) => { if (btn && btn.textContent.trim() !== "\u00D7") btn.textContent = "\u00D7"; });
     document.querySelectorAll('a[href*="formelle.appyss.store"]').forEach((a) => {
       const href = a.getAttribute("href");
-      if (href && href.includes(OLD_FORM_ID)) a.setAttribute("href", href.split(OLD_FORM_ID).join(NEW_FORM_ID));
+      if (href && (href.includes(OLD_FORM_ID) || href.includes("goldenglow.hagglegoods.store"))) a.setAttribute("href", href.split(OLD_FORM_ID).join(NEW_FORM_ID).split("goldenglow.hagglegoods.store").join("goldenglowbodyoils.store"));
     });
     document.querySelectorAll('a, button, [role="menuitem"], .nav-link, li').forEach((el) => {
       if (!el.textContent || !el.textContent.includes(OLD_LABEL)) return;
