@@ -10,16 +10,16 @@
   "theme_color": "#C8922E",
   "icons": [
     {
-      "src": "assets/golden-glow-logo.png",
-      "sizes": "246x256",
+      "src": "assets/golden-glow-icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/golden-glow-logo.png",
-      "sizes": "246x256",
+      "src": "assets/golden-glow-icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
