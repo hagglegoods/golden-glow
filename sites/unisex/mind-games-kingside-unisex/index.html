@@ -4,191 +4,280 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mind Games Kingside (Unisex) — golden glow body oils</title>
-  <meta name="description" content="A rich gourmand-woody fragrance oil blending creamy pistachio, spiced cardamom, and bright grapefruit zest over hazelnut flower, amber rum, and peony petals, resting on tonka bean, almond milk, and Peru balsam." />
+  <meta name="description" content="A rich amber woody fragrance oil pairing creamy pistachio, cardamom, and grapefruit zest with hazelnut flower, amber rum, and a smooth base of tonka bean, almond milk, and Peru balsam." />
   <link rel="icon" type="image/png" href="../../../assets/golden-glow-logo.png" />
   <link rel="canonical" href="https://goldenglowbodyoils.store/sites/unisex/mind-games-kingside-unisex/" />
   <meta property="og:title" content="Mind Games Kingside (Unisex) — golden glow body oils" />
-  <meta property="og:description" content="A rich gourmand-woody fragrance oil blending creamy pistachio, spiced cardamom, and bright grapefruit zest over hazelnut flower, amber rum, and peony petals, resting on tonka bean, almond milk, and Peru balsam." />
+  <meta property="og:description" content="A rich amber woody fragrance oil pairing creamy pistachio, cardamom, and grapefruit zest with hazelnut flower, amber rum, and a smooth base of tonka bean, almond milk, and Peru balsam." />
   <meta property="og:url" content="https://goldenglowbodyoils.store/sites/unisex/mind-games-kingside-unisex/" />
   <meta property="og:type" content="product" />
   <meta property="og:image" content="https://goldenglowbodyoils.store/assets/products/mind-games-kingside-lineup.jpg" />
   <link rel="stylesheet" href="../../../assets/store.css?v=2" />
-  <style>
-    .ggbo-gallery-thumbs {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-    .ggbo-thumb {
-      width: 64px;
-      height: 64px;
-      padding: 4px;
-      border-radius: 12px;
-      border: 1.5px solid #E9E2D5;
-      background: #FFFFFF;
-      cursor: pointer;
-      overflow: hidden;
-      transition: border-color .15s ease, transform .15s ease;
-    }
-    .ggbo-thumb.is-active {
-      border-color: #C8922E;
-      box-shadow: 0 0 0 2px rgba(200,146,46,.22);
-    }
-    .ggbo-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-  </style>
-  <script src="https://www.paypal.com/sdk/js?client-id=BAAkq7SF00-EEqRUNLQW3webhSs4YQPckgQ64GAzkGDPMAb5ZEV-K9kNhcjk0lBr8oNpRFUZCy2ANm_oF4&currency=USD&components=buttons&enable-funding=paylater,card"></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAkq7SF00-EEqRUNLQW3webhSs4YQPckgQ64GAzkGDPMAb5ZEV-K9kNhcjk0lBr8oNpRFUZCy2ANm_oF4&currency=USD&intent=capture&components=buttons"></script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <header class="site-header">
-    <a class="brand" href="../../../index.html" aria-label="golden glow body oils home">
-      <img src="../../../assets/golden-glow-logo.png" alt="golden glow body oils logo" width="246" height="256" />
-      <span>golden glow body oils</span>
-    </a>
-    <div class="header-actions">
-      <button type="button" class="icon-btn" id="openCartBtn" aria-label="Open Cart">Cart (<span id="cartCount">0</span>)</button>
-      <button type="button" class="icon-btn" id="menuToggleBtn" aria-label="Open Menu">&#9776;</button>
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="golden glow body oils home">
+        <img src="../../../assets/golden-glow-logo.png" alt="golden glow body oils logo" class="header-logo-img" />
+      </a>
+      <div class="header-actions">
+        <button type="button" id="openCartBtn" class="icon-circle-btn" aria-label="Open Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button type="button" id="openMenuBtn" class="icon-circle-btn" aria-label="Open Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="page">
-    <section class="hero reveal is-visible">
-      <p class="eyebrow">Unisex &middot; Amber Woody &middot; New Arrival</p>
-      <h1 class="hero-title">Mind Games Kingside (Unisex)</h1>
-      <p class="hero-desc">A rich gourmand-woody fragrance oil blending creamy pistachio, spiced cardamom, and bright grapefruit zest over hazelnut flower, amber rum, and peony petals, resting on tonka bean, almond milk, and Peru balsam.</p>
-    </section>
-
-    <section class="product-layout">
-      <div class="product-visual reveal is-visible">
+  <main id="top">
+    <section class="container hero">
+      <div class="hero-stage">
+        <div class="aura-ring" id="auraRing"></div>
         <div class="bottle-frame" id="bottleFrame">
-          <img
-            id="ggboMainImg"
-            src="../../../assets/golden-glow-logo.png"
-            alt="Mind Games Kingside (Unisex) — golden glow body oils"
-            style="width:100%;height:100%;object-fit:contain;background:#FFFFFF;"
-          />
+          <img src="../../../assets/products/mind-games-kingside-lineup.jpg" alt="Mind Games Kingside (Unisex) body oil bottle lineup" />
         </div>
-        <div class="ggbo-gallery-thumbs" role="group" aria-label="Product images">
-          <button type="button" class="ggbo-thumb is-active" data-src="../../../assets/golden-glow-logo.png" data-alt="Mind Games Kingside (Unisex) — golden glow body oils" aria-label="View brand image">
-            <img src="../../../assets/golden-glow-logo.png" alt="Mind Games Kingside (Unisex) brand medallion" />
-          </button>
-          <button type="button" class="ggbo-thumb" data-src="../../../assets/products/mind-games-kingside-lineup.jpg" data-alt="Mind Games Kingside Unisex Body Oil 4-bottle lineup: 10 ml. roll-on, 15 ml. bottle, 1 oz. bottle, and 1 oz. spray" aria-label="View 4-bottle size lineup">
-            <img src="../../../assets/products/mind-games-kingside-lineup.jpg" alt="Mind Games Kingside Unisex Body Oil 4-bottle lineup: 10 ml. roll-on, 15 ml. bottle, 1 oz. bottle, and 1 oz. spray" />
-          </button>
-          <button type="button" class="ggbo-thumb" data-src="../../../assets/products/mind-games-kingside-bulk.jpg" data-alt="Mind Games Kingside Unisex Body Oil bulk sizes lineup: 4 oz. bottle, 8 oz. bottle, and 16 oz. bottle" aria-label="View bulk size lineup">
-            <img src="../../../assets/products/mind-games-kingside-bulk.jpg" alt="Mind Games Kingside Unisex Body Oil bulk sizes lineup: 4 oz. bottle, 8 oz. bottle, and 16 oz. bottle" />
-          </button>
-        </div>
-        <div class="note-pills" aria-label="Fragrance notes">
-          <span class="note-pill">Creamy Pistachio</span>
-          <span class="note-pill">Cardamom</span>
-          <span class="note-pill">Grapefruit Zest</span>
-          <span class="note-pill">Hazelnut Flower</span>
-          <span class="note-pill">Amber Rum</span>
-          <span class="note-pill">Peony Petals</span>
-          <span class="note-pill">Tonka Bean</span>
-          <span class="note-pill">Almond Milk</span>
-          <span class="note-pill">Peru Balsam</span>
+        <div class="note-chips-row">
+          <span class="note-chip" data-speed="1.1">Creamy Pistachio</span>
+          <span class="note-chip" data-speed="1.2">Cardamom</span>
+          <span class="note-chip" data-speed="1.3">Amber Rum</span>
+          <span class="note-chip" data-speed="1.15">Tonka Bean</span>
         </div>
       </div>
 
-      <div class="purchase-card reveal is-visible">
-        <h2 class="section-title">Select Size</h2>
+      <div class="buy-card reveal" id="checkoutSection">
+        <div class="eyebrow-row">
+          <span class="eyebrow-pill">Unisex Body Oil</span>
+          <span class="eyebrow-pill stock">● In stock</span>
+        </div>
+        <h1 class="product-title">Mind Games Kingside (Unisex)</h1>
+        <p class="product-sub">A rich amber woody fragrance oil pairing creamy pistachio, cardamom, and grapefruit zest with hazelnut flower, amber rum, and a smooth base of tonka bean, almond milk, and Peru balsam.</p>
+
+        <div class="price-row">
+          <div class="main-price" id="mainPrice">$4.99</div>
+          <div class="active-size-badge" id="activeSizeBadge">10 ml. Roll-on Bottle · In stock</div>
+        </div>
+
+        <div class="section-label">
+          <span>Choose Size</span>
+          <span>8 Options</span>
+        </div>
         <div class="size-grid" id="sizeGrid"></div>
-        <div class="qty-row">
-          <button type="button" id="qtyMinus" aria-label="Decrease quantity">&minus;</button>
-          <span id="qtyValue">1</span>
-          <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
-          <span class="subtotal" id="liveSubtotal">$4.99</span>
+
+        <div class="qty-subtotal-row">
+          <div class="qty-stepper" aria-label="Quantity selector">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <span class="qty-count" id="qtyCount">1</span>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="subtotal-readout" id="subtotalReadout">1 × $4.99 = <strong>$4.99</strong></div>
         </div>
+
         <div class="cta-stack">
-          <button type="button" class="btn-primary" id="addToCartBtn">Add to Cart</button>
-          <a href="#cartDrawer" class="btn-secondary" id="buyNowBtn">Pay with PayPal</a>
-          <a href="#cartDrawer" class="btn-link" id="viewPayPalCartBtn">View Cart &amp; Checkout</a>
+          <button type="button" id="addToCartBtn" class="btn-primary">Add to Cart — $4.99</button>
+          <a href="#cartDrawer" id="buyNowBtn" class="btn-gold">Buy Now with PayPal — $4.99</a>
+          <a href="#cartDrawer" id="viewPayPalCartBtn" class="btn-outline">Pay with PayPal</a>
         </div>
-        <a class="support-btn" id="supportFormBtn" href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Mind%20Games%20Kingside%20(Unisex)&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fmind-games-kingside-unisex%2F&lock=1" target="_blank" rel="noopener noreferrer">Open contact form</a>
-        <p class="shipping-note">Shipping only &mdash; orders usually ship same day or the following business day when in stock.</p>
+
+        <p class="paypal-note">Secure PayPal checkout supports PayPal balance, credit, and debit cards inside your cart drawer.</p>
+
+        <div class="shipping-pill-bar">
+          <span>📦</span>
+          <span><strong>Shipping only</strong> · Orders usually ship same day or the following business day when in stock.</span>
+        </div>
       </div>
     </section>
 
-    <section class="story-grid reveal is-visible" aria-label="Scent pyramid">
-      <div class="story-card">
-        <h3>Top Notes</h3>
-        <p>Creamy Pistachio, Cardamom, Grapefruit Zest</p>
+    <section class="container band" id="notes">
+      <div class="band-head reveal">
+        <h2>Scent Architecture</h2>
+        <p>Trace the move from nutty pistachio and spice into amber rum, tonka bean, and almond milk.</p>
       </div>
-      <div class="story-card">
-        <h3>Heart Notes</h3>
-        <p>Hazelnut Flower, Amber Rum, Peony Petals</p>
+      <div class="story-grid">
+        <div class="story-sticky reveal">
+          <h3>Amber Woody</h3>
+          <p><strong>House inspiration:</strong> Mind Games</p>
+          <p><strong>Top:</strong> Creamy Pistachio, Cardamom, Grapefruit Zest</p>
+          <p><strong>Heart:</strong> Hazelnut Flower, Amber Rum, Peony Petals</p>
+          <p><strong>Base:</strong> Tonka Bean, Almond Milk, Peru Balsam</p>
+        </div>
+        <div class="stage-list">
+          <article class="stage-card active reveal" data-stage="top">
+            <div class="stage-kicker">Opening · First 15 minutes</div>
+            <h3>Top Notes</h3>
+            <p>Creamy pistachio meets spiced cardamom and bright grapefruit zest for an inviting, polished opening with subtle crunch.</p>
+            <div class="stage-tags"><span class="stage-tag">Creamy Pistachio</span> <span class="stage-tag">Cardamom</span> <span class="stage-tag">Grapefruit Zest</span></div>
+          </article>
+          <article class="stage-card reveal" data-stage="heart">
+            <div class="stage-kicker">Core · Hours 1 to 3</div>
+            <h3>Heart Notes</h3>
+            <p>Hazelnut flower and warm amber rum blend seamlessly with delicate peony petals for a confident, layered heart.</p>
+            <div class="stage-tags"><span class="stage-tag">Hazelnut Flower</span> <span class="stage-tag">Amber Rum</span> <span class="stage-tag">Peony Petals</span></div>
+          </article>
+          <article class="stage-card reveal" data-stage="base">
+            <div class="stage-kicker">Drydown · Long-lasting finish</div>
+            <h3>Base Notes</h3>
+            <p>Tonka bean, silky almond milk, and resinous Peru balsam create a lingering, refined finish with comforting depth.</p>
+            <div class="stage-tags"><span class="stage-tag">Tonka Bean</span> <span class="stage-tag">Almond Milk</span> <span class="stage-tag">Peru Balsam</span></div>
+          </article>
+        </div>
       </div>
-      <div class="story-card">
-        <h3>Base Notes</h3>
-        <p>Tonka Bean, Almond Milk, Peru Balsam</p>
+    </section>
+
+    <section class="container band" id="studio">
+      <div class="band-head reveal">
+        <h2>Fragrance Studio</h2>
+        <p>Plan your bottle size, explore wear time, and get quick guidance tailored to Mind Games Kingside.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="tool-card reveal">
+          <h3>Scent Concierge</h3>
+          <p>Ask about wear occasions, size value, or how this amber woody profile settles on skin.</p>
+          <div class="chip-row" id="conciergePrompts"></div>
+          <div class="input-row">
+            <input type="text" id="conciergeInput" placeholder="Ask about notes, sizing, or wear..." aria-label="Ask Scent Concierge" />
+            <button type="button" id="conciergeAskBtn" class="btn-primary">Ask</button>
+          </div>
+          <div class="reply-box" id="conciergeReply">Select a prompt or ask a question about Mind Games Kingside (Unisex).</div>
+        </div>
+
+        <div class="tool-card reveal">
+          <h3>Bottle Size Finder</h3>
+          <p>Match how often you wear body oils with your favorite carry format.</p>
+          <label class="field-label" for="quizFreq">How often do you wear it?</label>
+          <select id="quizFreq" class="field-select">
+            <option value="try">Just trying it out</option>
+            <option value="weekly">A few times a week</option>
+            <option value="daily">Daily signature scent</option>
+            <option value="stock">Refill / gifting / stocking up</option>
+          </select>
+          <label class="field-label" for="quizCarry">Preferred format</label>
+          <select id="quizCarry" class="field-select">
+            <option value="rollon">Pocket roll-on</option>
+            <option value="spray">Fine mist spray</option>
+            <option value="bottle">Dropper / pour bottle</option>
+          </select>
+          <div class="reply-box" id="quizResult">Recommended: 10 ml. Roll-on Bottle ($4.99)</div>
+          <button type="button" id="applyRecommendedSizeBtn" class="btn-outline">Apply recommended size</button>
+        </div>
+
+        <div class="tool-card reveal">
+          <h3>Drydown Timeline</h3>
+          <p>Preview how Mind Games Kingside transitions from opening lift to base trail.</p>
+          <div class="mood-row" id="drydownMood"></div>
+          <input type="range" id="drydownSlider" min="0" max="100" value="25" aria-label="Drydown timeline" />
+          <div class="intensity-list" id="intensityList"></div>
+        </div>
+
+        <div class="tool-card reveal">
+          <h3>Layering Ideas</h3>
+          <p>Pairings and application tips to customize projection and mood.</p>
+          <div class="layer-grid" id="layerGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container band">
+      <div class="support-card reveal">
+        <div>
+          <h2>Questions about Mind Games Kingside?</h2>
+          <p>Copy the exact scent name or open our Contact Us form — we pre-fill the fragrance details for you.</p>
+        </div>
+        <div class="support-actions">
+          <button type="button" id="copyScentNameBtn" class="btn-outline">Copy scent name</button>
+          <a id="supportFormBtn" class="support-btn" href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Mind%20Games%20Kingside%20%28Unisex%29&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fmind-games-kingside-unisex%2F&lock=1" target="_blank" rel="noopener">Open contact form</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-links">
-      <a class="footer-link" href="https://www.youtube.com/@hagglegoods" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
-      <a class="footer-link" href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a"><span>Contact Us</span></a>
+      <a href="../../../index.html" class="footer-link"><span>All Fragrances</span></a>
+      <a href="../../../community/" class="footer-link"><span>Community</span></a>
+      <a href="https://www.youtube.com/@goldenglowoils" target="_blank" rel="noopener" class="footer-link">
+        <span>YouTube Channel</span>
+      </a>
+      <a href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a" target="_blank" rel="noopener" class="footer-link">
+        <span>Contact Us</span>
+      </a>
     </div>
-    <p class="disclaimer">Independent fragrance oil inspired by fine perfumery. Not affiliated with the trademark holder.</p>
-    <p class="copyright">&copy; Powered by golden glow body oils.</p>
+    <p class="disclaimer">
+      Independent fragrance oil inspired by the listed scent profile. golden glow body oils is not affiliated with, endorsed by, or sponsored by the original designer or trademark holder.
+    </p>
+    <img src="../../../assets/golden-glow-logo.png" alt="golden glow body oils logo" class="footer-logo-img" />
+    <p class="powered-by">© Powered by golden glow body oils.</p>
   </footer>
 
-  <aside class="menu-drawer" id="menuDrawer" aria-hidden="true">
-    <div class="menu-header">
-      <span>golden glow body oils</span>
-      <button type="button" class="drawer-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="sticky-meta">
+        <div class="sticky-size" id="stickySizeLabel">10 ml. Roll-on Bottle · Qty 1</div>
+        <div class="sticky-price" id="stickyPrice">$4.99</div>
+      </div>
+      <div class="sticky-actions">
+        <button type="button" id="stickyAddBtn" class="sticky-btn add">Add to Cart</button>
+        <a href="#cartDrawer" id="stickyBuyBtn" class="sticky-btn buy">Buy Now</a>
+      </div>
     </div>
-    <nav class="menu-links">
-      <a class="menu-link-item" href="../../../index.html"><span>&#8962;</span><span>All Fragrances</span></a>
-      <a class="menu-link-item" href="https://www.youtube.com/@hagglegoods" target="_blank" rel="noopener noreferrer"><span>&#9654;</span><span>YouTube Channel</span></a>
-      <a class="menu-link-item" href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a"><span>&#9993;</span><span>Contact Us</span></a>
-      <a class="menu-link-item" href="#cartDrawer" id="menuPayPalCartLink"><span>&#128722;</span><span>Pay with PayPal</span></a>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="menuDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>golden glow body oils</strong>
+      <button type="button" class="icon-circle-btn" id="closeMenuBtn" aria-label="Close Menu">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../../../index.html">All Fragrances</a>
+      <a href="../../../index.html?cat=men">Men</a>
+      <a href="../../../index.html?cat=women">Women</a>
+      <a href="../../../index.html?cat=unisex">Unisex</a>
+      <a href="../../../index.html?cat=new">New Arrivals</a>
+      <a href="#notes">Scent Notes</a>
+      <a href="#studio">Fragrance Studio</a>
+      <a href="../../../community/">Community</a>
+      <a href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a" target="_blank" rel="noopener">Contact Us</a>
+      <a href="https://www.youtube.com/@goldenglowoils" target="_blank" rel="noopener">YouTube Channel</a>
     </nav>
   </aside>
 
   <aside class="drawer" id="cartDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <h2>Your Cart</h2>
-      <button type="button" class="drawer-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    <div class="drawer-head">
+      <strong>Your Cart (<span id="cartItemCount">0</span>)</strong>
+      <button type="button" class="icon-circle-btn" id="closeCartBtn" aria-label="Close Cart">×</button>
     </div>
-    <div class="drawer-body" id="cartItems"></div>
-    <div class="drawer-footer">
-      <div class="cart-subtotal-row">
+    <div class="drawer-body">
+      <div id="cartItemsContainer"></div>
+      <div id="cartOrderReceipt"></div>
+      <div class="cart-subtotal-row" id="cartSubtotalRow">
         <span>Subtotal</span>
         <strong id="cartSubtotal">$0.00</strong>
       </div>
+      <div id="cartSdkStatus" class="cart-sdk-status"></div>
       <div id="paypal-sdk-buttons"></div>
     </div>
   </aside>
 
-  <div class="sticky-buy">
-    <a href="#cartDrawer" class="btn-primary" id="stickyBuyBtn">Buy Now &middot; $4.99</a>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    window.GGBO_PRODUCT = {"name": "Mind Games Kingside (Unisex)", "house": "Mind Games", "category": "Unisex", "slug": "mind-games-kingside-unisex", "family": "Amber Woody", "domain": "goldenglowbodyoils.store", "canonicalUrl": "https://goldenglowbodyoils.store/sites/unisex/mind-games-kingside-unisex/", "inquiryUrl": "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Mind%20Games%20Kingside%20(Unisex)&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fmind-games-kingside-unisex%2F&lock=1", "imageUrl": "../../../assets/golden-glow-logo.png", "gallery": ["../../../assets/golden-glow-logo.png", "../../../assets/products/mind-games-kingside-lineup.jpg", "../../../assets/products/mind-games-kingside-bulk.jpg"], "notesVerified": true, "notes": {"top": ["Creamy Pistachio", "Cardamom", "Grapefruit Zest"], "heart": ["Hazelnut Flower", "Amber Rum", "Peony Petals"], "base": ["Tonka Bean", "Almond Milk", "Peru Balsam"]}, "defaultSize": "10 ml. Roll-on Bottle", "defaultPrice": 4.99};
-    window.GGBO_SIZES = [{"id": "10ml-roll-on", "label": "10 ml. Roll-on Bottle", "price": 4.99, "cents": 499, "inStock": true}, {"id": "15ml-bottle", "label": "15 ml. Bottle", "price": 7.99, "cents": 799, "inStock": true}, {"id": "1oz-roll-on", "label": "1 oz. Roll-on Bottle", "price": 12.0, "cents": 1200, "inStock": true}, {"id": "1oz-bottle", "label": "1 oz. Bottle", "price": 12.0, "cents": 1200, "inStock": true}, {"id": "1oz-spray", "label": "1 oz. Spray Bottle", "price": 12.0, "cents": 1200, "inStock": true}, {"id": "4oz-bottle", "label": "4 oz. Bottle", "price": 27.99, "cents": 2799, "inStock": true}, {"id": "8oz-bottle", "label": "8 oz. Bottle", "price": 39.99, "cents": 3999, "inStock": true}, {"id": "16oz-bottle", "label": "16 oz. Bottle", "price": 49.99, "cents": 4999, "inStock": true}];
-    (function () {
-      var main = document.getElementById("ggboMainImg");
-      var thumbs = document.querySelectorAll(".ggbo-thumb");
-      thumbs.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          main.src = btn.getAttribute("data-src");
-          main.alt = btn.getAttribute("data-alt");
-          thumbs.forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-        });
-      });
-    })();
+    window.GGBO_PRODUCT = {"name": "Mind Games Kingside (Unisex)", "house": "Mind Games", "category": "Unisex", "slug": "mind-games-kingside-unisex", "family": "Amber Woody", "domain": "goldenglowbodyoils.store", "canonicalUrl": "https://goldenglowbodyoils.store/sites/unisex/mind-games-kingside-unisex/", "inquiryUrl": "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Mind%20Games%20Kingside%20%28Unisex%29&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fmind-games-kingside-unisex%2F&lock=1", "imageUrl": "../../../assets/products/mind-games-kingside-lineup.jpg", "gallery": ["../../../assets/products/mind-games-kingside-lineup.jpg", "../../../assets/products/mind-games-kingside-bulk.jpg"], "notesVerified": true, "notes": {"top": ["Creamy Pistachio", "Cardamom", "Grapefruit Zest"], "heart": ["Hazelnut Flower", "Amber Rum", "Peony Petals"], "base": ["Tonka Bean", "Almond Milk", "Peru Balsam"]}, "defaultSize": "10 ml. Roll-on Bottle", "defaultPrice": 4.99};
+    window.GGBO_SIZES = [{"id": "10ml-rollon", "label": "10 ml. Roll-on Bottle", "price": 4.99, "cents": 499, "inStock": true}, {"id": "15ml-bottle", "label": "15 ml. Bottle", "price": 7.99, "cents": 799, "inStock": true}, {"id": "1oz-rollon", "label": "1 oz. Roll-on Bottle", "price": 12.0, "cents": 1200, "inStock": true}, {"id": "1oz-bottle", "label": "1 oz. Bottle", "price": 12.0, "cents": 1200, "inStock": true}, {"id": "1oz-spray", "label": "1 oz. Spray Bottle", "price": 12.0, "cents": 1200, "inStock": true}, {"id": "4oz-bottle", "label": "4 oz. Bottle", "price": 27.99, "cents": 2799, "inStock": true}, {"id": "8oz-bottle", "label": "8 oz. Bottle", "price": 39.99, "cents": 3999, "inStock": true}, {"id": "16oz-bottle", "label": "16 oz. Bottle", "price": 49.99, "cents": 4999, "inStock": true}];
   </script>
   <script src="../../../assets/store.js?v=2"></script>
 </body>

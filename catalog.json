@@ -18,11 +18,11 @@
     "unisex"
   ],
   "counts": {
-    "totalBuilt": 1285,
+    "totalBuilt": 1288,
     "men": 325,
     "women": 512,
-    "unisex": 448,
-    "verifiedPyramids": 29,
+    "unisex": 451,
+    "verifiedPyramids": 32,
     "accordProfiles": 1256,
     "skippedDraftGGBO": 122,
     "skippedNonGGBO": 2
@@ -18033,6 +18033,45 @@
       "family": "Modern Woody Amber",
       "notesVerified": false,
       "defaultSize": "10 ml. roll-on Bottle",
+      "defaultPrice": 4.99
+    },
+    {
+      "name": "Kilian Paris Princess (Unisex)",
+      "category": "Unisex",
+      "slug": "kilian-paris-princess-unisex",
+      "path": "sites/unisex/kilian-paris-princess-unisex/index.html",
+      "canonicalUrl": "https://goldenglowbodyoils.store/sites/unisex/kilian-paris-princess-unisex/",
+      "inquiryUrl": "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Kilian%20Paris%20Princess%20%28Unisex%29&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fkilian-paris-princess-unisex%2F&lock=1",
+      "imageUrl": "assets/products/kilian-paris-princess-lineup.jpg",
+      "family": "Gourmand",
+      "notesVerified": true,
+      "defaultSize": "10 ml. Roll-on Bottle",
+      "defaultPrice": 4.99
+    },
+    {
+      "name": "Mind Games Kingside (Unisex)",
+      "category": "Unisex",
+      "slug": "mind-games-kingside-unisex",
+      "path": "sites/unisex/mind-games-kingside-unisex/index.html",
+      "canonicalUrl": "https://goldenglowbodyoils.store/sites/unisex/mind-games-kingside-unisex/",
+      "inquiryUrl": "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Mind%20Games%20Kingside%20%28Unisex%29&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fmind-games-kingside-unisex%2F&lock=1",
+      "imageUrl": "assets/products/mind-games-kingside-lineup.jpg",
+      "family": "Amber Woody",
+      "notesVerified": true,
+      "defaultSize": "10 ml. Roll-on Bottle",
+      "defaultPrice": 4.99
+    },
+    {
+      "name": "Parfums de Marly Oajan (Unisex)",
+      "category": "Unisex",
+      "slug": "parfums-de-marly-oajan-unisex",
+      "path": "sites/unisex/parfums-de-marly-oajan-unisex/index.html",
+      "canonicalUrl": "https://goldenglowbodyoils.store/sites/unisex/parfums-de-marly-oajan-unisex/",
+      "inquiryUrl": "https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a&item=Parfums%20de%20Marly%20Oajan%20%28Unisex%29&category=Unisex&ref=https%3A%2F%2Fgoldenglowbodyoils.store%2Fsites%2Funisex%2Fparfums-de-marly-oajan-unisex%2F&lock=1",
+      "imageUrl": "assets/products/parfums-de-marly-oajan-lineup.jpg",
+      "family": "Amber Spicy",
+      "notesVerified": true,
+      "defaultSize": "10 ml. Roll-on Bottle",
       "defaultPrice": 4.99
     }
   ]
