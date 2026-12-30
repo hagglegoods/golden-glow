@@ -1,0 +1,8 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+/admin
+  Content-Security-Policy: connect-src 'self'
+  Cache-Control: no-store
+/admin/*
+  Content-Security-Policy: connect-src 'self'
+  Cache-Control: no-store

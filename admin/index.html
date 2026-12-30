@@ -522,7 +522,7 @@
   </header>
 
   <div class="action-strip" aria-label="Quick actions">
-    <a class="btn btn-dark" href="https://goldenglowbodyoils.store/" target="_blank" rel="noopener noreferrer">View Storefront</a>
+    <a class="btn btn-dark" href="/" target="_blank" rel="noopener noreferrer">View Storefront</a>
     <button type="button" class="btn" id="btnExportTop">Download catalog.json</button>
   </div>
 
@@ -647,13 +647,13 @@
           <h1>Quick Links</h1>
           <p class="sub">Direct owner shortcuts for golden glow body oils.</p>
           <div class="link-grid">
-            <a class="link-card" href="https://goldenglowbodyoils.store/" target="_blank" rel="noopener noreferrer">
+            <a class="link-card" href="/" target="_blank" rel="noopener noreferrer">
               <strong>Live Storefront</strong>
-              <span>https://goldenglowbodyoils.store/</span>
+              <span>Storefront on this host</span>
             </a>
-            <a class="link-card" href="https://goldenglowbodyoils.store/community/" target="_blank" rel="noopener noreferrer">
+            <a class="link-card" href="/community/" target="_blank" rel="noopener noreferrer">
               <strong>Community Forum</strong>
-              <span>https://goldenglowbodyoils.store/community/</span>
+              <span>Community on this host</span>
             </a>
             <a class="link-card" href="https://formelle.appyss.store/?form=d88cb832-d32e-4ba8-b1d9-818c3bce747a" target="_blank" rel="noopener noreferrer">
               <strong>Formelle Contact Form</strong>
@@ -674,7 +674,7 @@
       <!-- Settings Panel -->
       <section class="panel" id="tab-settings">
         <div class="card">
-          <h1>Settings &amp; GitHub Publishing</h1>
+          <h1>Settings &amp; GitHub Publishing</h1><p id="stagingSafetyNotice" hidden>Staging QA only. No live GitHub changes.</p>
           <div class="notice">
             Use Dot’s authenticated GitHub connection for reviewed publishing when possible. A token entered here is temporary for this page only, never saved; it is sent only to GitHub’s official API after explicit confirmation.
           </div>
@@ -769,6 +769,7 @@
         { name: "Parfums de Marly Oajan (Unisex)", category: "Unisex", slug: "parfums-de-marly-oajan-unisex", family: "Amber Spicy", imageUrl: "../assets/products/parfums-de-marly-oajan-lineup.jpg", defaultSize: "10 ml. Roll-on Bottle", defaultPrice: 4.99, notes: { top: ["Honey", "Cinnamon", "Osmanthus"], heart: ["Benzoin", "Labdanum", "Ambergris", "Artemisia"], base: ["Vanilla", "Tonka Bean", "Patchouli", "Musk"] } }
       ];
 
+      const IS_PAGES_STAGE = location.hostname.endsWith(".pages.dev");
       const TOKEN_KEY = "ggbo_admin_gh_pat";
       const REPO_KEY = "ggbo_admin_gh_repo";
       const BRANCH_KEY = "ggbo_admin_gh_branch";
@@ -940,7 +941,7 @@
           }
           liveCatalogLoaded = true;
           srcEl.innerHTML = "Loaded live <code>../catalog.json</code> (" + catalog.length.toLocaleString() + " fragrances).";
-          document.getElementById("btnPublishGitHub").disabled = false;
+          document.getElementById("btnPublishGitHub").disabled = IS_PAGES_STAGE;
         } catch (_err) {
           liveCatalogLoaded = false;
           rawCatalogMeta = null;
@@ -1031,6 +1032,7 @@
       }
 
       async function publishToGitHub() {
+        if (IS_PAGES_STAGE) { setStatus("editorStatus","Staging only: GitHub publishing is disabled. Download catalog.json for review.",true); return; }
         const token = document.getElementById("sToken").value.trim();
         const repo = (document.getElementById("sRepo").value || localStorage.getItem(REPO_KEY) || "hagglegoods/golden-glow").trim();
         const branch = (document.getElementById("sBranch").value || localStorage.getItem(BRANCH_KEY) || "main").trim();
@@ -1250,6 +1252,11 @@
 
       // Owner-only storefront menu flag (browser localStorage only)
       const OWNER_KEY = "ggbo_owner_mode";
+      if (IS_PAGES_STAGE) {
+        document.getElementById("stagingSafetyNotice").hidden=false;
+        ["sRepo","sBranch","sToken","btnSaveSettings","btnClearToken","btnPublishGitHub"].forEach(id=>{const el=document.getElementById(id);if(el){el.disabled=true;if(id==="sToken"){el.value="";el.closest(".field").hidden=true;}}});
+        setStatus("settingsStatus","Staging only: GitHub publishing and token entry are disabled. Export a draft for reviewed publication. This browser toggle is not authentication.",false);
+      }
       if (localStorage.getItem(OWNER_KEY) === null) {
         localStorage.setItem(OWNER_KEY, "1");
       }

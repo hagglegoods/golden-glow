@@ -263,6 +263,7 @@
       window.paypal.Buttons({
         style: { layout: "vertical", shape: "pill", label: "paypal" },
         createOrder: (_data, actions) => {
+          if (location.hostname.endsWith(".pages.dev")) { const msg="Staging QA only. Payments are disabled on this host."; ggboSetSdkStatus(msg,"info");return Promise.reject(new Error(msg)); }
           ggboSetSdkStatus("", "");
           const liveItems = loadCart();
           if (!liveItems.length) {
@@ -279,6 +280,7 @@
           });
         },
         onApprove: (_data, actions) => {
+          if (location.hostname.endsWith(".pages.dev")) { ggboSetSdkStatus("Staging QA only. No payment will be captured.","info");return Promise.reject(new Error("Staging payments disabled")); }
           ggboSetSdkStatus("Completing your order...", "info");
           const snapshotItems = loadCart();
           const snapshotCents = snapshotItems.reduce((sum, it) => sum + ggboToCents(it.price) * it.qty, 0);
@@ -296,6 +298,7 @@
           ggboSetSdkStatus("Payment canceled — your cart is still saved.", "info");
         },
         onError: () => {
+          if (location.hostname.endsWith(".pages.dev")) {ggboSetSdkStatus("Staging QA only. Payments disabled; your test cart is saved.","info");return;}
           ggboSetSdkStatus("Could not complete PayPal checkout. Your cart is still saved — please try again.", "error");
         }
       }).render("#paypal-sdk-buttons").catch(() => {
